@@ -1,0 +1,79 @@
+{
+  "id": "/?source=pwa",
+  "name": "Saudi Daily Brief",
+  "short_name": "KSA Daily",
+  "description": "Verified daily news from Saudi Arabia: SPA, Arab News, Saudi Gazette, Al Arabiya and Asharq Al-Awsat. Updated twice a day.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "background_color": "#F8FAFC",
+  "theme_color": "#006C35",
+  "categories": ["news", "magazines", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/svg/logo-master.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/screenshots/screenshot-narrow.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Today's Saudi Arabia headlines with category filters"
+    },
+    {
+      "src": "/assets/screenshots/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Desktop view of the Saudi Daily Brief news grid"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Latest headlines",
+      "short_name": "Latest",
+      "description": "Open the newest edition",
+      "url": "/?category=all&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Vision 2030",
+      "short_name": "Vision 2030",
+      "description": "Stories about Vision 2030 and giga-projects",
+      "url": "/?category=vision-2030&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Economy & Business",
+      "short_name": "Economy",
+      "description": "Tadawul, Aramco and business news",
+      "url": "/?category=economy&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Saved articles",
+      "short_name": "Saved",
+      "description": "Open your bookmarked articles",
+      "url": "/?view=saved&source=shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "handle_links": "preferred"
+}

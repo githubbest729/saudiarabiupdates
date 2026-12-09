@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>Privacy Policy | Saudi Daily Brief</title>
+  <meta property="og:title" content="Privacy Policy | Saudi Daily Brief">
+  <meta property="og:description" content="How Saudi Daily Brief handles your data: no accounts, no tracking by default, on-device saved articles.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://[YOUR_DOMAIN]/privacy.html">
+  <meta property="og:site_name" content="Saudi Daily Brief">
+  <meta property="og:image" content="https://[YOUR_DOMAIN]/assets/og-image.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="How Saudi Daily Brief handles your data: no accounts, no tracking by default, on-device saved articles.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://[YOUR_DOMAIN]/privacy.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <!--
+    Alias note: /privacy-policy and /privacy-policy.html permanently redirect here.
+    See _redirects (Netlify/Cloudflare), vercel.json, firebase.json and the static
+    privacy-policy.html stub, which carries rel="canonical" pointing to this page.
+  -->
+  <style>
+    :root { --brand:#006C35; --bg:#F8FAFC; --fg:#0F172A; --muted:#475569; --line:#E2E8F0; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0F172A; --fg:#F8FAFC; --muted:#94A3B8; --line:#334155; --brand:#34D399; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    .wrap { max-width:720px; margin:0 auto; padding:24px 20px 64px; }
+    header { display:flex; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+    header img { border-radius:8px; }
+    header a { color:var(--fg); font-weight:700; text-decoration:none; }
+    h1 { font-size:2rem; line-height:1.2; margin:28px 0 4px; }
+    h2 { font-size:1.2rem; margin:32px 0 8px; }
+    p, li { color:var(--fg); }
+    .meta { color:var(--muted); font-size:.9rem; margin:0 0 24px; }
+    a { color:var(--brand); }
+    ul { padding-inline-start:20px; }
+    code { background:rgba(100,116,139,.15); padding:1px 6px; border-radius:4px; font-size:.9em; }
+    a:focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="/icons/icon-192.png" width="32" height="32" alt="">
+      <a href="/">Saudi Daily Brief</a>
+    </header>
+    <main>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: December 9, 2026</p>
+
+      <p>Saudi Daily Brief ("we", "the app") is a news aggregator that links to verified Saudi Arabia news outlets. We designed it to work without accounts and without tracking you.</p>
+
+      <h2>1. What we collect</h2>
+      <p>By default, we collect nothing that identifies you. We do not ask you to register, and we do not run advertising or cross-site tracking.</p>
+
+      <h2>2. Data stored on your device</h2>
+      <ul>
+        <li><strong>Preferences:</strong> theme (light/dark), language (English/Arabic) and selected category, kept in <code>localStorage</code>.</li>
+        <li><strong>Saved articles:</strong> bookmarks you create, kept in your browser's IndexedDB or <code>localStorage</code>.</li>
+        <li><strong>Offline cache:</strong> the app shell and the latest <code>daily-news.json</code>, kept by the service worker so the app works offline.</li>
+      </ul>
+      <p>This data never leaves your device. You can remove it at any time by clearing site data in your browser settings or uninstalling the app.</p>
+
+      <h2>3. Analytics</h2>
+      <p>Analytics are disabled by default. If the site operator enables a privacy-respecting analytics provider in <code>config/analytics-config.json</code>, it must be configured without cookies and without collecting personal data, and this policy will be updated to name the provider.</p>
+
+      <h2>4. Server logs</h2>
+      <p>Our hosting provider may keep standard server logs (IP address, user agent, requested URL, timestamp) for security and operations. We do not use these logs to profile users.</p>
+
+      <h2>5. Third-party links</h2>
+      <p>Each headline links to the original publisher. When you open an article, the publisher's own privacy policy and cookies apply. We do not control those sites.</p>
+
+      <h2>6. Sharing</h2>
+      <p>If you use the Share button, your device or the chosen messaging app (for example WhatsApp, Telegram, X, Facebook or LinkedIn) receives only the link and headline you chose to share.</p>
+
+      <h2>7. Push notifications</h2>
+      <p>Push notifications are off by default. If enabled in a future release, we will ask for your permission first and you can revoke it anytime in browser settings.</p>
+
+      <h2>8. Children</h2>
+      <p>The app is a general-audience news service and is not directed at children under 13. We do not knowingly collect data from children.</p>
+
+      <h2>9. Your rights</h2>
+      <p>Because we hold no personal data about you, there is nothing to export or delete on our side. If you believe we hold information about you, contact us and we will respond promptly.</p>
+
+      <h2>10. Changes</h2>
+      <p>We may update this policy. The date at the top shows the latest revision, and material changes will be noted in the <a href="https://[YOUR_DOMAIN]/">app's</a> release notes.</p>
+
+      <h2>11. Contact</h2>
+      <p>Questions? Email <a href="mailto:privacy@[YOUR_DOMAIN]">privacy@[YOUR_DOMAIN]</a> or see our <a href="/.well-known/security.txt">security contact</a>.</p>
+
+      <p><a href="/terms.html">Terms of Use</a> &middot; <a href="/">Back to headlines</a></p>
+    </main>
+  </div>
+</body>
+</html>
