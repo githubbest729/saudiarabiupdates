@@ -5,17 +5,17 @@
  */
 
 export const DEFAULT_CONFIG = {
-  siteUrl: 'https://[YOUR_DOMAIN]',
+  siteUrl: 'https://githubbest729.github.io/saudiarabiupdates',
   timezone: 'Asia/Riyadh',
-  dataUrl: '/data/daily-news.json',
-  flagsUrl: '/data/feature-flags.json',
-  analyticsConfigUrl: '/config/analytics-config.json',
+  dataUrl: '/saudiarabiupdates/data/daily-news.json',
+  flagsUrl: '/saudiarabiupdates/data/feature-flags.json',
+  analyticsConfigUrl: '/saudiarabiupdates/config/analytics-config.json',
   proxyEndpoint: '',
   proxyTimeoutMs: 10000,
   maxArticles: 200,
   staleAfterHours: 14,
   refresh: { minIntervalSeconds: 60, autoRefreshMinutes: 30 },
-  wasmUrl: '/wasm/fnv1a.wasm'
+  wasmUrl: '/saudiarabiupdates/wasm/fnv1a.wasm'
 };
 
 export const DEFAULT_FLAGS = {
@@ -51,7 +51,7 @@ function merge(base, extra) {
 
 export async function loadConfig() {
   try {
-    return merge(DEFAULT_CONFIG, await fetchJSON('/config/config.json'));
+    return merge(DEFAULT_CONFIG, await fetchJSON('/saudiarabiupdates/config/config.json'));
   } catch (err) {
     console.warn('[config] using defaults:', err.message);
     return { ...DEFAULT_CONFIG };
