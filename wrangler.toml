@@ -1,0 +1,24 @@
+# Cloudflare Worker for the OPTIONAL live-refresh proxy (worker/index.js).
+# Deploy:  npx wrangler deploy
+# Then set "proxyEndpoint" in config/config.json to the worker URL.
+#
+# To host the static site on Cloudflare too, use Cloudflare Pages instead:
+#   npm run generate:assets && npm run build && npx wrangler pages deploy dist --project-name saudi-daily-brief
+# (Pages reads dist/_headers and dist/_redirects automatically.)
+
+name = "saudi-daily-brief-proxy"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+# CORS: only this origin may call the proxy from a browser. Use "*" while testing.
+ALLOWED_ORIGIN = "https://[YOUR_DOMAIN]"
+
+# Optional: serve the proxy on your own domain
+# routes = [
+#   { pattern = "news.[YOUR_DOMAIN]", custom_domain = true }
+# ]
+
+[observability]
+enabled = true

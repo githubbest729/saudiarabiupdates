@@ -1,0 +1,91 @@
+# Security + caching headers (Netlify and Cloudflare Pages read this file from the publish directory).
+# Vercel, Firebase and GitHub Pages use vercel.json / firebase.json; GitHub Pages cannot set custom headers.
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+
+# HTML: always revalidate so a new deployment is picked up immediately
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Service workers must never be cached by the HTTP cache
+/service-worker.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+/sw-register.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Daily data: short cache, the service worker handles stale-while-revalidate
+/data/daily-news.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+/config/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Manifest and WebAssembly need the right MIME types
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=86400
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=86400
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
+
+# Code and styles are not fingerprinted, so revalidate on every load (304 when unchanged)
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+/wasm/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Images and fonts: long cache. OG images are fetched by crawlers, so keep them public.
+/icons/*
+  Cache-Control: public, max-age=2592000
+/assets/*
+  Cache-Control: public, max-age=86400
+/favicon*
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+# Platform files
+/.well-known/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+/security.txt
+  Content-Type: text/plain; charset=utf-8
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+/browserconfig.xml
+  Content-Type: application/xml; charset=utf-8
+
+# Source maps are published for debugging; keep them out of search results
+/*.map
+  X-Robots-Tag: noindex

@@ -40,15 +40,6 @@
     <button class="btn btn--ghost" type="button" id="retry">Try again</button>
     <p id="status" role="status" aria-live="polite"></p>
   </main>
-  <script>
-    (function () {
-      var status = document.getElementById('status');
-      document.getElementById('retry').addEventListener('click', function () {
-        if (navigator.onLine) { location.replace('/'); }
-        else { status.textContent = 'Still offline. We will reconnect automatically.'; }
-      });
-      window.addEventListener('online', function () { location.replace('/'); });
-    })();
-  </script>
+  <script src="/js/pages/offline.js"></script>
 </body>
 </html>

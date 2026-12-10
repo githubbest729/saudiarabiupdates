@@ -35,9 +35,6 @@
   <p class="sub">Loading the latest edition...</p>
   <div class="bar" role="progressbar" aria-label="Loading"></div>
   <noscript><p><a href="/">Continue to Saudi Daily Brief</a></p></noscript>
-  <script>
-    // Hand off to the app as soon as the shell is ready; the meta refresh above is the no-JS safety net.
-    window.addEventListener('load', function () { setTimeout(function () { location.replace('/'); }, 600); });
-  </script>
+  <script src="/js/pages/loading.js"></script>
 </body>
 </html>

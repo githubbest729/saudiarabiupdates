@@ -1,0 +1,31 @@
+{
+  "name": "saudi-daily-brief",
+  "version": "1.0.0",
+  "description": "Progressive Web App for verified daily Saudi Arabia news with rich link previews on every messaging app.",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://[YOUR_DOMAIN]/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/[YOUR_GITHUB_USER]/saudi-daily-brief.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "generate:assets": "node scripts/generate-assets.js",
+    "fetch:news": "node scripts/fetch-saudi-news.mjs",
+    "sw:build": "workbox generateSW workbox-config.js",
+    "set-domain": "node scripts/set-domain.mjs",
+    "test": "node --test",
+    "prebuild": "node scripts/check-assets.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.33.5",
+    "workbox-cli": "^7.3.0"
+  }
+}

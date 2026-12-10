@@ -1,0 +1,8 @@
+# Netlify and Cloudflare Pages. The 404 page is served automatically by both
+# (Netlify: netlify.toml has the catch-all; Cloudflare Pages: 404.html is picked up by convention).
+/privacy-policy        /privacy.html   301
+/privacy-policy/       /privacy.html   301
+/privacy-policy.html   /privacy.html   301
+/terms-of-service      /terms.html     301
+/terms-of-use          /terms.html     301
+/index.html            /               301
