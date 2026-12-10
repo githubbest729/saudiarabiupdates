@@ -3,27 +3,37 @@ import { categoryLabel } from '../utils/i18n.js';
 const NOOP = () => {};
 
 /**
- * Category chips. Buttons already exist in index.html (works before JS loads);
+ * Category & language chips. Buttons already exist in index.html (works before JS loads);
  * this wires clicks, keyboard navigation, and translations.
  */
-export function initFilterBar(nav, { onChange = NOOP } = {}) {
+export function initFilterBar(nav, { onChange = NOOP, onLangChange = NOOP } = {}) {
   if (!nav) {
-    return { setActive: NOOP, relabel: NOOP, destroy: NOOP };
+    return { setActive: NOOP, setLang: NOOP, getLang: () => 'all', relabel: NOOP, destroy: NOOP };
   }
 
   const buttons = [...nav.querySelectorAll('button[data-category]')];
   if (!buttons.length) {
-    return { setActive: NOOP, relabel: NOOP, destroy: NOOP };
+    return { setActive: NOOP, setLang: NOOP, getLang: () => 'all', relabel: NOOP, destroy: NOOP };
   }
+
+  const scope = nav.parentElement || document;
+  const langGroup = scope.querySelector('[data-lang-filter]') || document.querySelector('[data-lang-filter]');
+  const langButtons = langGroup ? [...langGroup.querySelectorAll('button[data-article-lang]')] : [];
 
   const controller = new AbortController();
   const { signal } = controller;
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
   let current = buttons.find((b) => b.classList.contains('is-active'))?.dataset.category ?? buttons[0].dataset.category;
+  let activeLang = langButtons.find((b) => b.classList.contains('is-active'))?.dataset.articleLang ?? 'all';
 
   function resolveCategory(category) {
     if (buttons.some((b) => b.dataset.category === category)) return category;
     return buttons.find((b) => b.dataset.category === 'all')?.dataset.category ?? buttons[0].dataset.category;
+  }
+
+  function resolveLang(lang) {
+    return lang === 'en' || lang === 'ar' ? lang : 'all';
   }
 
   function setActive(category, { scroll = false } = {}) {
@@ -44,6 +54,22 @@ export function initFilterBar(nav, { onChange = NOOP } = {}) {
     }
   }
 
+  function setLang(lang, { notify = false } = {}) {
+    const target = resolveLang(lang);
+    activeLang = target;
+
+    for (const btn of langButtons) {
+      const on = btn.dataset.articleLang === target;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    }
+
+    if (notify) {
+      if (typeof onLangChange === 'function') onLangChange(activeLang);
+      if (typeof onChange === 'function') onChange(current, { category: current, lang: activeLang });
+    }
+  }
+
   function relabel() {
     for (const b of buttons) {
       const label = categoryLabel(b.dataset.category);
@@ -60,8 +86,16 @@ export function initFilterBar(nav, { onChange = NOOP } = {}) {
     if (category === current) return;
 
     setActive(category, { scroll: true });
-    if (typeof onChange === 'function') onChange(category);
+    if (typeof onChange === 'function') onChange(current, { category: current, lang: activeLang });
   }, { signal });
+
+  for (const btn of langButtons) {
+    btn.addEventListener('click', () => {
+      const next = resolveLang(btn.dataset.articleLang);
+      if (next === activeLang) return;
+      setLang(next, { notify: true });
+    }, { signal });
+  }
 
   nav.addEventListener('keydown', (event) => {
     const index = buttons.indexOf(document.activeElement);
@@ -92,9 +126,12 @@ export function initFilterBar(nav, { onChange = NOOP } = {}) {
 
   relabel();
   setActive(current);
+  setLang(activeLang);
 
   return {
     setActive,
+    setLang,
+    getLang: () => activeLang,
     relabel,
     destroy: () => controller.abort()
   };
