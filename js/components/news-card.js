@@ -10,6 +10,19 @@ const ICONS = {
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'
 };
 
+function safeHttpUrl(raw) {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const candidate = trimmed.startsWith('//') ? `https:${trimmed}` : trimmed;
+  try {
+    const parsed = new URL(candidate);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
 function svgIcon(name, { filled = false } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
@@ -17,21 +30,24 @@ function svgIcon(name, { filled = false } = {}) {
   svg.setAttribute('height', '18');
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
-  const path = document.createElementNS(SVG_NS, 'path');
-  path.setAttribute('d', ICONS[name]);
-  path.setAttribute('fill', filled ? 'currentColor' : 'none');
-  path.setAttribute('stroke', 'currentColor');
-  path.setAttribute('stroke-width', '2');
-  path.setAttribute('stroke-linecap', 'round');
-  path.setAttribute('stroke-linejoin', 'round');
-  svg.appendChild(path);
+  const d = ICONS[name];
+  if (d) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', filled ? 'currentColor' : 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(path);
+  }
   return svg;
 }
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (text != null) node.textContent = text;
+  if (text != null) node.textContent = String(text);
   return node;
 }
 
@@ -45,12 +61,14 @@ function externalLink(href, className) {
 
 /** Update a bookmark button to reflect saved state. */
 export function setSavedState(button, saved) {
-  button.setAttribute('aria-pressed', String(saved));
-  button.classList.toggle('is-saved', saved);
-  const label = saved ? t('saved') : t('save');
+  if (!button) return;
+  const isSaved = Boolean(saved);
+  button.setAttribute('aria-pressed', String(isSaved));
+  button.classList.toggle('is-saved', isSaved);
+  const label = isSaved ? t('saved') : t('save');
   button.setAttribute('aria-label', label);
   button.title = label;
-  button.replaceChildren(svgIcon('bookmark', { filled: saved }));
+  button.replaceChildren(svgIcon('bookmark', { filled: isSaved }));
 }
 
 /**
@@ -58,22 +76,38 @@ export function setSavedState(button, saved) {
  * can never inject markup.
  */
 export function createNewsCard(article, { saved = false, onToggleSave, onShare } = {}) {
+  const item = article && typeof article === 'object' ? article : {};
   const lang = getLang();
-  const card = el('article', 'card');
-  card.dataset.id = article.id;
-  card.dataset.category = article.category;
+  const articleUrl = safeHttpUrl(item.url);
+  const imageUrl = safeHttpUrl(item.image);
+  const articleLang = typeof item.lang === 'string' && item.lang.trim() ? item.lang.trim() : '';
+  const headline = typeof item.title === 'string' ? item.title.trim() : '';
+  const summaryText = typeof item.summary === 'string' ? item.summary.trim() : '';
 
-  if (article.image) {
-    const media = externalLink(article.url, 'card__media');
-    media.tabIndex = -1;
-    media.setAttribute('aria-hidden', 'true');
+  const sourceObj = item.source && typeof item.source === 'object' ? item.source : {};
+  const sourceName = typeof sourceObj.name === 'string' && sourceObj.name.trim()
+    ? sourceObj.name.trim()
+    : (typeof item.source === 'string' ? item.source.trim() : '');
+  const sourceVerified = Boolean(sourceObj.verified);
+
+  const card = el('article', 'card');
+  if (item.id != null) card.dataset.id = String(item.id);
+  if (typeof item.category === 'string' && item.category) card.dataset.category = item.category;
+
+  if (imageUrl) {
+    const media = articleUrl ? externalLink(articleUrl, 'card__media') : el('div', 'card__media');
+    if (articleUrl) {
+      media.tabIndex = -1;
+      media.setAttribute('aria-hidden', 'true');
+    }
     const img = document.createElement('img');
-    img.src = article.image;
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
+    // Attach error handler before setting src so cached failures still clean up.
     img.addEventListener('error', () => media.remove(), { once: true });
+    img.src = imageUrl;
     media.appendChild(img);
     card.appendChild(media);
   }
@@ -82,44 +116,54 @@ export function createNewsCard(article, { saved = false, onToggleSave, onShare }
 
   const meta = el('div', 'card__meta');
   const source = el('span', 'source');
-  if (article.source.verified) {
+  if (sourceVerified) {
     const badge = el('span', 'source__badge');
-    badge.title = t('verified');
+    const verifiedLabel = t('verified');
+    badge.title = verifiedLabel;
     badge.setAttribute('role', 'img');
-    badge.setAttribute('aria-label', t('verified'));
+    badge.setAttribute('aria-label', verifiedLabel);
     badge.appendChild(svgIcon('verified'));
     source.appendChild(badge);
   }
-  source.appendChild(el('span', 'source__name', article.source.name));
-  meta.append(source, el('span', 'card__cat', categoryLabel(article.category)));
+  if (sourceName) source.appendChild(el('span', 'source__name', sourceName));
+
+  meta.append(source);
+  const catText = item.category ? categoryLabel(item.category) : '';
+  if (catText) meta.append(el('span', 'card__cat', catText));
   body.appendChild(meta);
 
   const title = el('h2', 'card__title');
-  const titleLink = externalLink(article.url);
-  titleLink.textContent = article.title;
+  const titleNode = articleUrl ? externalLink(articleUrl) : el('span');
+  titleNode.textContent = headline;
   // dir="auto" lets each story take the direction of its own first strong character,
   // so English stories keep correct punctuation inside the Arabic (RTL) interface and vice versa.
-  titleLink.lang = article.lang;
-  titleLink.dir = 'auto';
-  title.appendChild(titleLink);
+  if (articleLang) titleNode.lang = articleLang;
+  titleNode.dir = 'auto';
+  title.appendChild(titleNode);
   body.appendChild(title);
 
-  if (article.summary) {
-    const summary = el('p', 'card__summary', article.summary);
-    summary.lang = article.lang;
+  if (summaryText) {
+    const summary = el('p', 'card__summary', summaryText);
+    if (articleLang) summary.lang = articleLang;
     summary.dir = 'auto';
     body.appendChild(summary);
   }
 
-  if (article.alsoBy && article.alsoBy.length) {
-    body.appendChild(el('p', 'card__also', t('alsoBy', { names: article.alsoBy.join(', ') })));
+  const alsoNames = Array.isArray(item.alsoBy)
+    ? item.alsoBy.filter((n) => typeof n === 'string' && n.trim()).map((n) => n.trim())
+    : [];
+  if (alsoNames.length) {
+    body.appendChild(el('p', 'card__also', t('alsoBy', { names: alsoNames.join(', ') })));
   }
 
   const foot = el('div', 'card__foot');
   const time = document.createElement('time');
-  time.dateTime = article.publishedAt;
-  time.title = formatKSA(article.publishedAt, { lang, withZone: true });
-  time.textContent = relativeTime(article.publishedAt, { lang });
+  if (typeof item.publishedAt === 'string' && !Number.isNaN(Date.parse(item.publishedAt))) {
+    time.dateTime = item.publishedAt;
+    const formatted = formatKSA(item.publishedAt, { lang, withZone: true });
+    if (formatted) time.title = formatted;
+    time.textContent = relativeTime(item.publishedAt, { lang }) || formatted || '';
+  }
   foot.appendChild(time);
 
   const actions = el('div', 'card__actions');
@@ -127,24 +171,47 @@ export function createNewsCard(article, { saved = false, onToggleSave, onShare }
   const saveBtn = el('button', 'icon-btn icon-btn--sm');
   saveBtn.type = 'button';
   setSavedState(saveBtn, saved);
+  let saving = false;
   saveBtn.addEventListener('click', async () => {
-    const nowSaved = await onToggleSave?.(article);
-    if (typeof nowSaved === 'boolean') setSavedState(saveBtn, nowSaved);
+    if (saving || typeof onToggleSave !== 'function') return;
+    saving = true;
+    saveBtn.disabled = true;
+    try {
+      const nowSaved = await onToggleSave(item);
+      if (typeof nowSaved === 'boolean') setSavedState(saveBtn, nowSaved);
+    } catch (err) {
+      console.warn('[news-card] save toggle failed:', err);
+    } finally {
+      saving = false;
+      saveBtn.disabled = false;
+    }
   });
+  actions.appendChild(saveBtn);
 
-  const shareBtn = el('button', 'icon-btn icon-btn--sm');
-  shareBtn.type = 'button';
-  shareBtn.title = t('share');
-  shareBtn.setAttribute('aria-label', `${t('share')}: ${article.title}`);
-  shareBtn.appendChild(svgIcon('share'));
-  shareBtn.addEventListener('click', () => onShare?.(article));
+  if (articleUrl) {
+    const shareBtn = el('button', 'icon-btn icon-btn--sm');
+    shareBtn.type = 'button';
+    const shareLabel = t('share');
+    shareBtn.title = shareLabel;
+    shareBtn.setAttribute('aria-label', headline ? `${shareLabel}: ${headline}` : shareLabel);
+    shareBtn.appendChild(svgIcon('share'));
+    shareBtn.addEventListener('click', () => {
+      try {
+        onShare?.(item);
+      } catch (err) {
+        console.warn('[news-card] share failed:', err);
+      }
+    });
 
-  const read = externalLink(article.url, 'icon-btn icon-btn--sm');
-  read.title = t('readAt', { source: article.source.name });
-  read.setAttribute('aria-label', t('readAt', { source: article.source.name }));
-  read.appendChild(svgIcon('external'));
+    const readLabel = t('readAt', { source: sourceName || articleUrl });
+    const read = externalLink(articleUrl, 'icon-btn icon-btn--sm');
+    read.title = readLabel;
+    read.setAttribute('aria-label', readLabel);
+    read.appendChild(svgIcon('external'));
 
-  actions.append(saveBtn, shareBtn, read);
+    actions.append(shareBtn, read);
+  }
+
   foot.appendChild(actions);
   body.appendChild(foot);
   card.appendChild(body);
@@ -152,10 +219,15 @@ export function createNewsCard(article, { saved = false, onToggleSave, onShare }
 }
 
 /** Replace the feed contents with cards for `articles`. */
-export function renderFeed(container, articles, { isSaved, onToggleSave, onShare }) {
+export function renderFeed(container, articles, { isSaved, onToggleSave, onShare } = {}) {
+  if (!container) return;
   const fragment = document.createDocumentFragment();
-  for (const article of articles) {
-    fragment.appendChild(createNewsCard(article, { saved: isSaved(article.id), onToggleSave, onShare }));
+  if (Array.isArray(articles)) {
+    for (const article of articles) {
+      if (!article || typeof article !== 'object') continue;
+      const saved = typeof isSaved === 'function' ? Boolean(isSaved(article.id)) : false;
+      fragment.appendChild(createNewsCard(article, { saved, onToggleSave, onShare }));
+    }
   }
   container.replaceChildren(fragment);
   container.setAttribute('aria-busy', 'false');
