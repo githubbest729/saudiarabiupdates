@@ -1,102 +1,1061 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T03:00:00.000Z",
-  "generatedAtKSA": "2026-12-09T06:00:00+03:00",
+  "generatedAt": "2026-12-10T04:53:35.894Z",
+  "generatedAtKSA": "2026-12-10T07:53:35+03:00",
   "timezone": "Asia/Riyadh",
-  "edition": "2026-12-09-AM",
-  "sample": true,
+  "edition": "2026-12-10-AM",
+  "sample": false,
   "sources": [
-    { "id": "arab-news-ksa", "name": "Arab News", "homepage": "https://www.arabnews.com/saudiarabia", "verified": true, "saudiOnly": true, "priority": 1 },
-    { "id": "saudi-gazette", "name": "Saudi Gazette", "homepage": "https://saudigazette.com.sa/", "verified": true, "saudiOnly": true, "priority": 2 },
-    { "id": "spa", "name": "Saudi Press Agency (SPA)", "homepage": "https://www.spa.gov.sa/en", "verified": true, "saudiOnly": true, "priority": 0 },
-    { "id": "asharq-al-awsat", "name": "Asharq Al-Awsat", "homepage": "https://english.aawsat.com/", "verified": true, "saudiOnly": false, "priority": 3 },
-    { "id": "al-arabiya-ksa", "name": "Al Arabiya", "homepage": "https://english.alarabiya.net/", "verified": true, "saudiOnly": false, "priority": 4 }
+    {
+      "id": "arab-news-ksa",
+      "name": "Arab News",
+      "homepage": "https://www.arabnews.com/saudiarabia",
+      "verified": true,
+      "saudiOnly": true,
+      "priority": 1
+    },
+    {
+      "id": "saudi-gazette",
+      "name": "Saudi Gazette",
+      "homepage": "https://saudigazette.com.sa/",
+      "verified": true,
+      "saudiOnly": true,
+      "priority": 2
+    },
+    {
+      "id": "asharq-al-awsat",
+      "name": "Asharq Al-Awsat",
+      "homepage": "https://english.aawsat.com/",
+      "verified": true,
+      "saudiOnly": false,
+      "priority": 3
+    },
+    {
+      "id": "al-arabiya-ksa",
+      "name": "Al Arabiya",
+      "homepage": "https://english.alarabiya.net/",
+      "verified": true,
+      "saudiOnly": false,
+      "priority": 4
+    },
+    {
+      "id": "okaz",
+      "name": "Okaz",
+      "homepage": "https://www.okaz.com.sa/",
+      "verified": true,
+      "saudiOnly": true,
+      "priority": 5
+    },
+    {
+      "id": "al-watan",
+      "name": "Al-Watan",
+      "homepage": "https://www.alwatan.com.sa/",
+      "verified": true,
+      "saudiOnly": true,
+      "priority": 6
+    },
+    {
+      "id": "al-eqtisadiah",
+      "name": "Al Eqtisadiah",
+      "homepage": "https://www.aleqt.com/",
+      "verified": true,
+      "saudiOnly": true,
+      "priority": 7
+    },
+    {
+      "id": "sauress",
+      "name": "Sauress",
+      "homepage": "https://www.sauress.com/en",
+      "verified": true,
+      "saudiOnly": true,
+      "priority": 8
+    }
   ],
-  "stats": { "note": "PLACEHOLDER EDITION: illustrative headlines for layout and offline testing only. Links point to publisher section pages. Run `npm run fetch:news` or the daily GitHub Action to replace this file with real stories." },
+  "stats": {
+    "sourcesTried": 8,
+    "sourcesOk": 4,
+    "fetched": 140,
+    "irrelevant": 35,
+    "duplicates": 1,
+    "carriedOver": 0,
+    "published": 44,
+    "sources": {
+      "arab-news-ksa": {
+        "status": "error",
+        "items": 0,
+        "kept": 0,
+        "error": "HTTP 403"
+      },
+      "saudi-gazette": {
+        "status": "ok",
+        "items": 50,
+        "kept": 40,
+        "error": null
+      },
+      "asharq-al-awsat": {
+        "status": "ok",
+        "items": 300,
+        "kept": 5,
+        "error": null
+      },
+      "al-arabiya-ksa": {
+        "status": "error",
+        "items": 0,
+        "kept": 0,
+        "error": "HTTP 403"
+      },
+      "okaz": {
+        "status": "ok",
+        "items": 50,
+        "kept": 0,
+        "error": null
+      },
+      "al-watan": {
+        "status": "ok",
+        "items": 50,
+        "kept": 0,
+        "error": null
+      },
+      "al-eqtisadiah": {
+        "status": "error",
+        "items": 0,
+        "kept": 0,
+        "error": "HTTP 404"
+      },
+      "sauress": {
+        "status": "error",
+        "items": 0,
+        "kept": 0,
+        "error": "HTTP 523"
+      }
+    }
+  },
   "articles": [
     {
-      "id": "sample-1",
-      "title": "Sample: Riyadh digital economy forum headline appears here",
-      "summary": "Placeholder story used to preview the card layout. The daily fetch replaces this file with real stories linked to the original publishers.",
-      "url": "https://www.arabnews.com/saudiarabia?sample=1",
-      "source": { "id": "arab-news-ksa", "name": "Arab News", "verified": true, "saudiOnly": true, "priority": 1 },
-      "category": "tech",
-      "publishedAt": "2026-12-09T02:45:00.000Z",
-      "image": null,
-      "tags": ["sample", "Riyadh"],
-      "lang": "en"
+      "id": "alz505t",
+      "title": "Saudi Arabia welcomes US Senate vote advancing civil nuclear cooperation agreement",
+      "summary": "WASHINGTON — Saudi Arabia welcomed the outcome of a US Senate vote allowing the civil nuclear cooperation agreement between the Kingdom and the United States to move forward.In a statement on Wednesday, the Saudi Embassy in Washington reaffirmed the Kingdom’s firm commitment to the peaceful uses of nuclear energy in accordance with the highest international standards of nuclear safety, security…",
+      "url": "https://saudigazette.com.sa/article/666856/saudi-arabia/saudi-arabia-welcomes-us-senate-vote-advancing-civil-nuclear-agreement",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T23:42:30.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/10/2807098.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
     },
     {
-      "id": "sample-2",
-      "title": "Sample: Vision 2030 giga-project milestone headline appears here",
-      "summary": "Placeholder story for the Vision 2030 category. Neom, Qiddiya, Diriyah and Red Sea Global stories are routed here by the categoriser.",
-      "url": "https://saudigazette.com.sa/?sample=2",
-      "source": { "id": "saudi-gazette", "name": "Saudi Gazette", "verified": true, "saudiOnly": true, "priority": 2 },
-      "category": "vision-2030",
-      "publishedAt": "2026-12-09T02:10:00.000Z",
-      "image": null,
-      "tags": ["sample", "Vision 2030"],
-      "lang": "en"
-    },
-    {
-      "id": "sample-3",
-      "title": "Sample: Tadawul market wrap and Aramco headline appears here",
-      "summary": "Placeholder story for the Economy / Business category, covering Tadawul, Aramco, oil and investment news.",
-      "url": "https://english.aawsat.com/?sample=3",
-      "source": { "id": "asharq-al-awsat", "name": "Asharq Al-Awsat", "verified": true, "saudiOnly": false, "priority": 3 },
+      "id": "a2ibw84",
+      "title": "Saudi Aramco announces completion of Aramco stadium construction",
+      "summary": "AL-KHOBAR — Saudi Aramco announced on Wednesday the completion of construction of Aramco Stadium and the handover of the facility to Aramco Stadium Company, which will be responsible for its management, development, operation, and maintenance.The stadium will continue to bear the Aramco name, reflecting the company’s role in developing sports-related sectors, enhancing quality of life, and…",
+      "url": "https://saudigazette.com.sa/article/666855/saudi-arabia/saudi-aramco-announces-completion-of-aramco-stadium-construction",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T21:03:31.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/10/2807066.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
       "category": "economy",
-      "publishedAt": "2026-12-09T01:30:00.000Z",
-      "image": null,
-      "tags": ["sample", "Tadawul", "Aramco"],
-      "lang": "en"
+      "alsoBy": [
+        "Asharq Al-Awsat"
+      ]
     },
     {
-      "id": "sample-4",
-      "title": "Sample: Jeddah cultural festival headline appears here",
-      "summary": "Placeholder story for the Culture category: heritage, museums, festivals, film and tourism.",
-      "url": "https://english.alarabiya.net/?sample=4",
-      "source": { "id": "al-arabiya-ksa", "name": "Al Arabiya", "verified": true, "saudiOnly": false, "priority": 4 },
-      "category": "culture",
-      "publishedAt": "2026-12-09T00:55:00.000Z",
-      "image": null,
-      "tags": ["sample", "Jeddah"],
-      "lang": "en"
+      "id": "a1iyc3y8",
+      "title": "Saudi FM, WFP Chief discuss addressing food security challenges in phone call",
+      "summary": "RIYADH — Saudi Minister of Foreign Affairs Prince Faisal bin Farhan received on Wednesday a phone call from United Nations World Food Programme (WFP) Executive Director Luke J. Lindberg.The foreign minister congratulated Lindberg on assuming his position, wishing him success in his duties. They discussed the program's efforts to address food security challenges and respond to humanitarian crises…",
+      "url": "https://saudigazette.com.sa/article/666854/saudi-arabia/saudi-fm-wfp-chief-discuss-addressing-food-security-challenges-in-phone-call",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T20:59:14.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2807065.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
     },
     {
-      "id": "sample-5",
-      "title": "Sample: Saudi Pro League matchday headline appears here",
-      "summary": "Placeholder story for the Sports category. Football, motorsport and major events in the Kingdom are routed here.",
-      "url": "https://www.arabnews.com/saudiarabia?sample=5",
-      "source": { "id": "arab-news-ksa", "name": "Arab News", "verified": true, "saudiOnly": true, "priority": 1 },
+      "id": "a14wu3eb",
+      "title": "Saudi Arabia, OIC to strengthen joint Islamic action",
+      "summary": "RIYADH — Saudi Minister of Foreign Affairs Prince Faisal bin Farhan received Secretary General of the Organization of Islamic Cooperation (OIC) Ismail Ould Cheikh Ahmed at the ministry's headquarters in Riyadh on Wednesday.During the meeting, they reviewed cooperation between Saudi Arabia and the OIC in various fields. They explored ways to strengthen joint Islamic action, and discussed the…",
+      "url": "https://saudigazette.com.sa/article/666853/saudi-arabia/saudi-arabia-oic-to-strengthen-joint-islamic-action",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T20:55:19.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2807063.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "amlcyq3",
+      "title": "Saudi Sport Minister Launches Football Ecosystem Development Program",
+      "summary": "",
+      "url": "https://english.aawsat.com/node/5350981",
+      "source": {
+        "id": "asharq-al-awsat",
+        "name": "Asharq Al-Awsat",
+        "verified": true,
+        "saudiOnly": false,
+        "priority": 3
+      },
+      "publishedAt": "2026-12-09T17:11:51.000Z",
+      "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1907475.jpeg.webp?VersionId=teUL42WcwqmFL2g6PUi_xb7HNjztNhxD",
+      "tags": [
+        "SPORTS"
+      ],
+      "lang": "en",
       "category": "sports",
-      "publishedAt": "2026-12-08T22:20:00.000Z",
-      "image": null,
-      "tags": ["sample", "Saudi Pro League"],
-      "lang": "en"
+      "alsoBy": []
     },
     {
-      "id": "sample-6",
-      "title": "Sample: Ministry announcement headline appears here",
-      "summary": "Placeholder story for the National category: government, ministries, Hajj and Umrah, healthcare and education.",
-      "url": "https://www.spa.gov.sa/en?sample=6",
-      "source": { "id": "spa", "name": "Saudi Press Agency (SPA)", "verified": true, "saudiOnly": true, "priority": 0 },
+      "id": "ajje6lf",
+      "title": "Riyadh Deputy Governor Inspects Towers Targeted by Terrorist Houthis as Condemnations Pour in",
+      "summary": "",
+      "url": "https://english.aawsat.com/node/5350974",
+      "source": {
+        "id": "asharq-al-awsat",
+        "name": "Asharq Al-Awsat",
+        "verified": true,
+        "saudiOnly": false,
+        "priority": 3
+      },
+      "publishedAt": "2026-12-09T16:54:45.000Z",
+      "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1907384.jpeg.webp?VersionId=XfPZclrUwcdar7BUu6tEIfQcll7g5AJ6",
+      "tags": [
+        "GULF"
+      ],
+      "lang": "en",
       "category": "national",
-      "publishedAt": "2026-12-08T20:00:00.000Z",
-      "image": null,
-      "tags": ["sample", "KSA"],
-      "lang": "en"
+      "alsoBy": []
     },
     {
-      "id": "sample-7",
-      "title": "عينة: عنوان خبر سعودي يظهر هنا لاختبار العرض من اليمين إلى اليسار",
-      "summary": "خبر تجريبي لمعاينة تنسيق البطاقة باللغة العربية. سيستبدل الجلب اليومي هذا الملف بأخبار حقيقية من الناشرين الأصليين في السعودية.",
-      "url": "https://www.okaz.com.sa/?sample=7",
-      "source": { "id": "okaz", "name": "Okaz", "verified": true, "saudiOnly": true, "priority": 5 },
+      "id": "akncldb",
+      "title": "Saudi FM Discusses Regional Developments with OIC Secretary-General",
+      "summary": "",
+      "url": "https://english.aawsat.com/node/5350970",
+      "source": {
+        "id": "asharq-al-awsat",
+        "name": "Asharq Al-Awsat",
+        "verified": true,
+        "saudiOnly": false,
+        "priority": 3
+      },
+      "publishedAt": "2026-12-09T16:43:30.000Z",
+      "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1907365.jpeg.webp?VersionId=FdzXwZKkw2Bo.FVDVcXSuqRKv3Z6_oxJ",
+      "tags": [
+        "GULF"
+      ],
+      "lang": "en",
       "category": "national",
-      "publishedAt": "2026-12-08T18:30:00.000Z",
-      "image": null,
-      "tags": ["sample", "السعودية"],
-      "lang": "ar"
+      "alsoBy": []
+    },
+    {
+      "id": "adt6w6",
+      "title": "Riyadh Deputy Emir inspects towers struck in Houthi terrorist attacks",
+      "summary": "RIYADH — Deputy Emir of Riyadh Prince Mohammed bin Abdulrahman inspected on Wednesday the towers in Riyadh that were targeted in heinous attacks carried out by the Houthi terrorist militia. The visit was aimed at assessing the damage inflicted on civilian infrastructure by the attacks, Okaz newspaper reported. **media[2806931]** The deputy emir stressed that these heinous attacks by the Houthi…",
+      "url": "https://saudigazette.com.sa/article/666851/saudi-arabia/riyadh-deputy-emir-inspects-towers-struck-in-houthi-terrorist-attacks",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T16:33:18.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806932.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1n7ku6q",
+      "title": "How Do the Royal Saudi Air Defense Forces Deal with Hostile Targets?",
+      "summary": "",
+      "url": "https://english.aawsat.com/node/5350959",
+      "source": {
+        "id": "asharq-al-awsat",
+        "name": "Asharq Al-Awsat",
+        "verified": true,
+        "saudiOnly": false,
+        "priority": 3
+      },
+      "publishedAt": "2026-12-09T16:29:35.000Z",
+      "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1907351.jpeg.webp?VersionId=kperdvz2D2PPiJcXrfZhbBMPUnvhF9Uf",
+      "tags": [
+        "GULF"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1ulnbel",
+      "title": "Saudi, Turkish and Romanian defense ministers discuss over phone enhancing military cooperation",
+      "summary": "RIYADH — Saudi Minister of Defense Prince Khalid bin Salman held on Wednesday a phone call with Türkish Minister of National Defense Yaşar Güler. During the call, the ministers reviewed ways to strengthen military and defense cooperation between the two countries. They also reviewed coordinating efforts to address shared regional challenges in a way that preserves regional security and stability…",
+      "url": "https://saudigazette.com.sa/article/666850/saudi-arabia/saudi-turkish-and-romanian-defense-ministers-discuss-over-phone-enhancing-military-cooperation",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T16:12:04.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806905.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "atzboce",
+      "title": "National Center for Wildlife launches website on Arabian Oryx recovery in Saudi Arabia",
+      "summary": "RIYADH — The National Center for Wildlife (NCW) has launched an interactive website dedicated to the Arabian oryx, celebrating the species’ improved conservation status to Near Threatened on the International Union for Conservation of Nature Red List of Threatened Species. The website also documents Saudi Arabia’s experience and contribution to international efforts to restore the species and…",
+      "url": "https://saudigazette.com.sa/article/666849/saudi-arabia/national-center-for-wildlife-launches-website-on-arabian-oryx-recovery-in-saudi-arabia",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T15:39:24.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806843.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1cyixs",
+      "title": "Over 5.6 million served through volunteer initiatives at Two Holy Mosques in 2026",
+      "summary": "MAKKAH — The Presidency of Religious Affairs at the Grand Mosque and the Prophet’s Mosque recorded growth in volunteer work in 2026, serving more than 5.6 million beneficiaries through its initiatives and generating an economic return of SR17.52 million, up 154 percent from the previous year. The presidency recorded 186 volunteer opportunities totaling 180,145 hours, a 134 percent increase in…",
+      "url": "https://saudigazette.com.sa/article/666847/saudi-arabia/over-56-million-served-through-volunteer-initiatives-at-two-holy-mosques-in-2026",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T14:39:37.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806800.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "a1manuzs",
+      "title": "Saudi Commerce Ministry conducts over 27,000 inspection visits in November",
+      "summary": "RIYADH — The Ministry of Commerce conducted more than 27,000 inspection visits to commercial establishments and retail outlets across the Kingdom in November. Inspections covered commercial establishments, supermarkets, warehouses, and outlets selling electrical and electronic appliances. The ministry said the inspections aimed to verify the availability of goods and products and their various…",
+      "url": "https://saudigazette.com.sa/article/666846/saudi-arabia/saudi-commerce-ministry-conducts-over-27000-inspection-visits-in-november",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T14:26:34.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806784.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1n141h4",
+      "title": "Saudi Arabia allows private and nonprofit establishments to pay fines in installments",
+      "summary": "RIYADH — The Ministry of Human Resources and Social Development has introduced a service allowing private and nonprofit sector establishments to pay financial penalties owed to the state in installments. The ministry said the service aims to help establishments manage their financial obligations, enhance their stability, and support business continuity and growth in the labor market. The service…",
+      "url": "https://saudigazette.com.sa/article/666845/saudi-arabia/saudi-arabia-allows-private-and-nonprofit-establishments-to-pay-fines-in-installments",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T14:09:59.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806766.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "abf0w0j",
+      "title": "Saudi Arabia amends domestic worker regulations to strengthen labor rights and contractual protections",
+      "summary": "RIYADH — Saudi Arabia has introduced amendments to the Regulations for Domestic Workers and the Like to strengthen contractual stability and protect the rights of employers and domestic workers. The Ministry of Human Resources and Social Development said the amendments aim to clarify the obligations of both parties and the responsibilities of recruitment companies and agencies, while improving…",
+      "url": "https://saudigazette.com.sa/article/666843/saudi-arabia/saudi-arabia-amends-domestic-worker-regulations-to-strengthen-labor-rights-and-contractual-protections",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T13:57:07.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806752.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1czukuf",
+      "title": "Regional condemnation mounts over attacks targeting civilian and economic facilities in Saudi Arabia",
+      "summary": "RIYADH — Jordan, Egypt, Qatar, Kuwait, Palestine, Bahrain, Yemen and the Muslim World League (MWL) condemned the continued attacks against Saudi Arabia, reaffirming their solidarity with the Kingdom and supporting measures to safeguard its sovereignty, security and stability. The condemnations followed the targeting of a tower in Riyadh, which resulted in 13 injuries and material damage, and an…",
+      "url": "https://saudigazette.com.sa/article/666842/saudi-arabia/regional-condemnation-mounts-over-attacks-targeting-civilian-and-economic-facilities-in-saudi-arabia",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T13:36:22.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806725.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "a161h13h",
+      "title": "Delivery orders in Saudi Arabia surge 42% to over 409 million in 2025",
+      "summary": "RIYADH — The number of active logistics centers in Saudi Arabia rose to 24 in 2025, with a total area of 34.7 million square meters, according to the General Authority for Statistics (GASTAT).The Warehousing and Logistics Statistics of the authority stated that the number of delivery orders fulfilled increased by 42.1percent to over 409 million, while parcels and postal shipments exceeded 230…",
+      "url": "https://saudigazette.com.sa/article/666841/saudi-arabia/delivery-orders-in-saudi-arabia-surge-42-to-over-409-million-in-2025",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T13:31:55.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806729.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "an4gkda",
+      "title": "Saudi Arabia tops global youth AI competition for fourth consecutive year with 31 awards",
+      "summary": "RIYADH — Saudi Arabia secured first place globally at the World Artificial Intelligence Competition for Youth (WAICY 2026), winning 31 awards and maintaining its lead in the competition for the fourth consecutive year. The competition, which saw participation from countries across four continents, marked a national achievement reflecting the growing capabilities of young Saudis in data and…",
+      "url": "https://saudigazette.com.sa/article/666839/saudi-arabia/saudi-arabia-tops-global-youth-ai-competition-for-fourth-consecutive-year-with-31-awards",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T12:52:59.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806704.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "tech",
+      "alsoBy": []
+    },
+    {
+      "id": "a14lpasp",
+      "title": "Free luggage storage service offered for worshipers at Makkah Grand Mosque",
+      "summary": "MAKKAH — The General Authority for the Care of the Affairs of the Grand Mosque and the Prophet's Mosque provides free luggage storage at dedicated centers for visitors to the Grand Mosque in Makkah. This makes easier for worshipers to move around and perform their rituals in ease and comfort. The centers are open around the clock and receive, store, and return items through an organized system…",
+      "url": "https://saudigazette.com.sa/article/666838/saudi-arabia/haram-authority-offers-free-luggage-storage-service-for-worshipers-at-makkah-grand-mosque",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T12:50:36.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806703.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a19rcd32",
+      "title": "Houthi projectile hits Riyadh tower, injuring 13 and causing damage",
+      "summary": "RIYADH — Thirteen people were injured when a projectile fired by the terrorist Houthi militia struck a tower in Riyadh in the early hours of Wednesday, the Saudi Civil Defense said. “The attack left 13 people injured, including seven Saudi citizens and six residents of Syrian, Egyptian, Indian, Yemeni, Tunisian, and Palestinian nationalities. The incident also caused material damage,” the…",
+      "url": "https://saudigazette.com.sa/article/666825/saudi-arabia/houthi-projectile-hits-riyadh-tower-injuring-13-and-causing-damage",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T04:10:19.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806498.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "awum4kn",
+      "title": "Coalition intercepts two Houthi ballistic missiles targeting Riyadh; Kingdom Tower sustains damage",
+      "summary": "RIYADH — Saudi air defenses intercepted and destroyed two ballistic missiles launched by the terrorist Houthi militia toward Riyadh, the Coalition to Restore Legitimacy in Yemen announced early Wednesday.The Coalition said that one of the towers sustained material damage, which was being assessed by the relevant authorities.Kingdom Holding Company Chairman Prince Alwaleed bin Talal confirmed that…",
+      "url": "https://saudigazette.com.sa/article/666824/saudi-arabia/coalition-intercepts-two-houthi-missiles-targeting-riyadh-kingdom-tower-damaged",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-09T00:26:50.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806492.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "aqwuci5",
+      "title": "Saudi air defenses intercept Houthi cruise missiles and drones fired at Riyadh, southern regions",
+      "summary": "RIYADH — Maj. Gen. Turki Al-Maliki, spokesperson of the Coalition to Restore Legitimacy in Yemen, said that Saudi air defenses intercepted and destroyed two cruise missiles launched by the terrorist Houthi militia toward the Riyadh region. He also stated that the air defenses intercepted and destroyed two drones fired by the Houthi militia toward the southern region of Saudi Arabia.",
+      "url": "https://saudigazette.com.sa/article/666823/saudi-arabia/saudi-air-defenses-intercept-houthi-cruise-missiles-and-drones-fired-at-riyadh-southern-regions",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T22:27:44.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/09/2806472.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "tech",
+      "alsoBy": []
+    },
+    {
+      "id": "a17bf2bd",
+      "title": "FII Institute to spotlight 50 emerging leaders through Rising Stars Program",
+      "summary": "RIYADH — The Future Investment Initiative (FII) Institute launched on Tuesday the FII Rising Stars Program and opened applications for its inaugural cohort. The highly selective program will identify just 50 emerging leaders worldwide to contribute to global discussions on investment, technology, policy, research and innovation. Eligible candidates can apply by January 17, 2027. FII Institute…",
+      "url": "https://saudigazette.com.sa/article/666822/saudi-arabia/fii-institute-to-spotlight-50-emerging-leaders-through-rising-stars-program",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T20:20:41.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806429.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "tech",
+      "alsoBy": []
+    },
+    {
+      "id": "acfs8ui",
+      "title": "Saudi Arabia, UK agree to strengthen Gaza aid efforts",
+      "summary": "RIYADH — Saudi Arabia, represented by the King Salman Humanitarian Aid and Relief Center (KSrelief), and the United Kingdom's Foreign, Commonwealth and Development Office have signed a joint statement to enhance Saudi-UK cooperation in support of the humanitarian response in the Gaza Strip. The signing took place on the sidelines of the fourth Saudi-UK Strategic Dialogue on International…",
+      "url": "https://saudigazette.com.sa/article/666814/saudi-arabia/saudi-arabia-uk-agree-to-strengthen-gaza-aid-efforts",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T16:23:50.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806340.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "ap6no83",
+      "title": "Saudi Arabia strongly condemns Iranian attack on Qatari tanker",
+      "summary": "RIYADH — The Ministry of Foreign Affairs expressed Saudi Arabia’s strong condemnation and denunciation of the targeting of a tanker belonging to Qatar Gas Transport Company Limited (Nakilat). Saudi Arabia considered the attack a hostile act, a violation of international law and the United Nations Charter, and a threat to maritime security, freedom of international trade, and the stability of…",
+      "url": "https://saudigazette.com.sa/article/666813/saudi-arabia/saudi-arabia-strongly-condemns-iranian-attack-on-qatari-tanker",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T16:07:07.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806330.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "an4e868",
+      "title": "Saudi women’s basketball team clinches historic gold in Kuwait, qualifies for Asia Cup",
+      "summary": "KUWAIT — Saudi Arabia’s women’s national basketball team made history on December 5, clinching gold at the inaugural Gulf Women’s Basketball Championship in Kuwait and securing qualification for the 2027 FIBA Women’s Asia Cup Division B. The Saudi team finished the tournament unbeaten, defeating Qatar 72–41 before overcoming hosts Kuwait 59–40 to claim the championship title.Saudi team captain…",
+      "url": "https://saudigazette.com.sa/article/666812/saudi-arabia/saudi-womens-basketball-team-clinches-historic-gold-in-kuwait-qualifies-for-asia-cup",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T16:05:39.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806329.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "sports",
+      "alsoBy": []
+    },
+    {
+      "id": "a1bhzt26",
+      "title": "Al-Baha Airport to debut distinctive Sarawat Mountains architectural design",
+      "summary": "AL-BAHA — The Saudi Architecture Steering Committee has approved applying the “Sarawat Mountains Architecture” guidelines to the development of King Saud bin Abdulaziz International Airport in Al-Baha region, making it the first aviation hub to adopt the style. The milestone reflects joint efforts by Cluster2 Airports Company and the Strategic Office for Developing Al-Baha Region. The project…",
+      "url": "https://saudigazette.com.sa/article/666811/saudi-arabia/al-baha-airport-to-debut-distinctive-sarawat-mountains-architectural-design",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T14:53:42.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806265.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1s5hznf",
+      "title": "Culture minister tours Riyadh University of Arts campus",
+      "summary": "RIYADH — Minister of Culture and Chairman of the Board of Trustees of the Riyadh University of Arts (RUA) Prince Badr bin Abdullah visited the new university campus in Irqah on Monday. The minister toured its colleges and educational facilities, and met with its faculty members and students. **media[2806212]**Prince Badr reviewed ongoing work to prepare the main campus for the launch of several…",
+      "url": "https://saudigazette.com.sa/article/666810/saudi-arabia/culture-minister-tours-riyadh-university-of-arts",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T14:20:26.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806209.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "culture",
+      "alsoBy": []
+    },
+    {
+      "id": "a1kypd9s",
+      "title": "Infrastructure-related Saudi commercial registrations surge 40% in 2026",
+      "summary": "RIYADH — The Ministry of Commerce said commercial registrations for infrastructure-related activities recorded a huge increase in 2026, driven by efforts to improve service quality and efficiency for citizens across sectors. Active commercial registrations for the construction of port docks and marine facilities grew 40 percent to 23,105 at the end of the third quarter of 2026, from 16,489 a year…",
+      "url": "https://saudigazette.com.sa/article/666809/saudi-arabia/infrastructure-related-saudi-commercial-registrations-surge-40-in-2026",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T14:00:01.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806208.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1v1k67l",
+      "title": "Khamis Mushait gas station attack sparks fire, injures 4 workers",
+      "summary": "KHAMIS MUSHAIT — Four people were injured when a drone launched by the terrorist Houthi militia targeted a private gas station in Khamis Mushait in the southern Asir region, on Tuesday. According to an official source at the Ministry of Energy, a private gas station in Khamis Mushait came under attack on Tuesday, triggering a fire that was subsequently brought under control. Some operations were…",
+      "url": "https://saudigazette.com.sa/article/666808/saudi-arabia/4-injured-in-houthi-drone-attack-on-khamis-mushait-gas-station",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T12:48:44.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806309.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "tech",
+      "alsoBy": []
+    },
+    {
+      "id": "al6i6wi",
+      "title": "GASTAT: Non-oil activities post 2.8% growth in Q3 2026",
+      "summary": "RIYADH — Saudi Arabia’s in non-oil activities recorded a growth of 2.8 percent compared to the same period in 2025, according to the General Authority for Statistics (GASTAT).The gross domestic product (GDP) bulletin for the third quarter of 2026, released by GASTAT, showed that the real GDP decreased by 3.2 percent in the third quarter of 2026 compared to the same quarter of 2025, due to a…",
+      "url": "https://saudigazette.com.sa/article/666807/saudi-arabia/gastat-non-oil-activities-post-28-growth-in-q3-2026",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-08T12:31:43.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/08/2806094.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "a1btpmgn",
+      "title": "Saudi box office surpasses SR1 billion for first time since reopening cinemas",
+      "summary": "RIYADH — Saudi Arabia’s box office revenues surpassed SR1 billion in 2026 for the first time since cinemas reopened in the Kingdom in 2018, the Film Commission announced. The milestone was reached around three weeks before the end of the year, following a strong box office performance that saw more than 500 local, Arab, and international films screened across Saudi Arabia. The figures reflect the…",
+      "url": "https://saudigazette.com.sa/article/666800/saudi-arabia/saudi-box-office-surpasses-sr1-billion-for-first-time-since-reopening-cinemas",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T20:44:00.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805852.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "culture",
+      "alsoBy": []
+    },
+    {
+      "id": "a18m64fa",
+      "title": "Attorney General launches Public Prosecution’s first Strategy for 2027 to 2030, ushering in new era of criminal justice",
+      "summary": "RIYADH — Attorney General and Chairman of the Public Prosecution Council Dr. Khalid Al-Yousef launched Public Prosecution’s first-ever Strategy for 2027-2030 at a ceremony held under the theme “Evolving Justice, Shaping the Future” in Riyadh on Monday. The strategy ushers in a new phase of institutional transformation, aimed at advancing the criminal justice system, enhancing the quality of…",
+      "url": "https://saudigazette.com.sa/article/666799/saudi-arabia/attorney-general-launches-public-prosecutions-first-strategy-for-2027-to-2030-ushering-in-new-era-of-criminal-justice",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T19:59:55.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805839.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a180ibf5",
+      "title": "Saudi entertainment activities record 90% overall satisfaction rate",
+      "summary": "RIYADH — The overall satisfaction rate for entertainment activities assessed in Saudi Arabia reached 90% in the third quarter of 2026, according to the report of the General Entertainment Authority (GEA). The Regulatory Affairs Sector Report, issued by the authority, reviewed several indicators related to visitor experiences and satisfaction with the services and activities provided.The data…",
+      "url": "https://saudigazette.com.sa/article/666798/saudi-arabia/saudi-entertainment-activities-record-90-overall-satisfaction-rate",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T18:57:21.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805827.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1lvxeo1",
+      "title": "Border Guards foil major drug-smuggling attempt",
+      "summary": "RIYADH — The General Directorate of Border Guards announced foiling of attempts to smuggle 2.2 tons of khat, 220 kilograms of hashish, 46,600 amphetamine tablets, and over 41,000 tablets of controlled prescription medications. The directorate stated that 92 individuals involved in smuggling these quantities were arrested for violating border security regulations between Yemen and Ethiopia. They…",
+      "url": "https://saudigazette.com.sa/article/666796/saudi-arabia/border-guards-foil-major-drug-smuggling-attempt",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T16:25:40.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805723.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a6yro4e",
+      "title": "Saudi Arabia reintroduces Arabian caracals to northwestern habitats after nearly three decades without recorded sightings",
+      "summary": "TABUK — The National Center for Wildlife (NCW) has released a pair of Arabian caracals into the Prince Mohammed bin Salman Royal Reserve, marking significant progress in its efforts to breed and reintroduce native predators and restore endangered wildlife species. The release, conducted in cooperation with the reserve’s development authority, builds on the success of the caracal breeding program…",
+      "url": "https://saudigazette.com.sa/article/666795/saudi-arabia/saudi-arabia-reintroduces-arabian-caracals-to-northwestern-habitats-after-nearly-three-decades-without-recorded-sightings",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T16:10:59.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805634.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "a1twwyks",
+      "title": "Saudi air defenses intercept Houthi drone fired toward western region",
+      "summary": "RIYADH — Saudi air defenses intercepted and destroyed a drone launched by the terrorist Houthi militia toward the western region. This was disclosed by Maj. Gen. Turki Al-Maliki, spokesperson of the Coalition to Restore Legitimacy in Yemen.",
+      "url": "https://saudigazette.com.sa/article/666794/saudi-arabia/saudi-air-defenses-intercept-houthi-drone-fired-toward-western-region",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T16:03:14.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805697.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "tech",
+      "alsoBy": []
+    },
+    {
+      "id": "akgtixi",
+      "title": "Saudi rose production doubles to 1 billion roses in 2026",
+      "summary": "RIYADH — The Sustainable Agricultural Rural Development Program (Saudi Reef) announced that rose production reached more than one billion roses in 2026, a 100 percent increase from 2020, with support provided to more than 686 beneficiaries. This strengthens Saudi perfume manufacturing and marketing locally and internationally, in line with Saudi Vision 2030 targets. Saudi Reef Spokesperson Majed…",
+      "url": "https://saudigazette.com.sa/article/666793/saudi-arabia/saudi-rose-production-doubles-to-1-billion-roses-in-2026",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T14:54:19.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805649.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "vision-2030",
+      "alsoBy": []
+    },
+    {
+      "id": "a13erqk9",
+      "title": "Investment minister starts visit to UK to strengthen Saudi-British business partnerships",
+      "summary": "RIYADH — Minister of Investment Fahad Al-Saif starts three-day official visit to the United Kingdom on Monday. He was accompanied by representatives of several government entities and Saudi private-sector organizations. The visit is part of Saudi Arabia’s efforts to attract more investment, diversify its sources, and strengthen business partnerships between the two countries. During the visit…",
+      "url": "https://saudigazette.com.sa/article/666792/saudi-arabia/investment-minister-starts-visit-to-uk-to-strengthen-saudi-british-business-partnerships",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T14:32:47.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805645.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "ax6o9kf",
+      "title": "Saudi Arabia hosts launch of regional action plan to advance Arab women’s economic and social empowerment",
+      "summary": "RIYADH — Saudi Arabia, represented by the Family Affairs Council, hosted on Monday the official launch of the Executive Action Plan for the Regional Program for the Economic and Social Empowerment of Arab Women (2025–2028). The high-level virtual event was held in partnership with the General Secretariat of the League of Arab States and in cooperation with UN Women’s Regional Office for the Arab…",
+      "url": "https://saudigazette.com.sa/article/666791/saudi-arabia/saudi-arabia-hosts-launch-of-regional-action-plan-to-advance-arab-womens-economic-and-social-empowerment",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T14:23:50.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805632.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "a1ux61dq",
+      "title": "JIAT finds Coalition forces did not target two houses in Yemen’s Aden in 2015",
+      "summary": "RIYADH — The Joint Incidents Assessment Team (JIAT) concluded that Coalition forces did not target two houses in Al-Falaheen village in Dar Saad district, Aden Governorate, on June 21, 2015, as alleged. The investigation followed allegations submitted by Yemen’s National Commission to Investigate Alleged Violations of Human Rights that Coalition forces had targeted two houses in the village…",
+      "url": "https://saudigazette.com.sa/article/666790/saudi-arabia/jiat-finds-coalition-forces-did-not-target-two-houses-in-yemens-aden-in-2015",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T14:17:58.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805629.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "national",
+      "alsoBy": []
+    },
+    {
+      "id": "akqrv2h",
+      "title": "Saudi Arabia, China explore military industries cooperation and technology transfer",
+      "summary": "ZHUHAI, China — Saudi Minister of State Bandar Alkhorayef met with Guan Jun, Deputy Director of the Equipment Development Department of China’s Central Military Commission, to discuss cooperation in the military industries sector. The meeting between Alkhorayef, who also serves as a Cabinet member and Acting Governor of the General Authority for Military Industries (GAMI), and Guan took place as…",
+      "url": "https://saudigazette.com.sa/article/666789/saudi-arabia/saudi-arabia-china-explore-military-industries-cooperation-and-technology-transfer",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T14:13:50.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805592.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "tech",
+      "alsoBy": []
+    },
+    {
+      "id": "a1l7czdm",
+      "title": "Economic Council upbeat as confidence in Saudi Arabia’s investment climate deepens",
+      "summary": "RIYADH — The Council of Economic and Development Affairs, which met on Monday via videoconference, highlighted that the sustained growth in foreign investment flows reflects deepening confidence among local and international investors in the Kingdom's investment environment.This follows the council’s discussion of a Ministry of Investment presentation on the Kingdom's investment landscape from…",
+      "url": "https://saudigazette.com.sa/article/666788/saudi-arabia/economic-council-upbeat-as-confidence-in-saudi-arabias-investment-climate-deepens",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T13:47:14.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805588.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
+    },
+    {
+      "id": "avshjez",
+      "title": "FII PRIORITY Miami 2027 set to discuss shifts in global economic power",
+      "summary": "RIYADH — The Future Investment Initiative (FII) Institute announced on Monday the fifth edition of FII PRIORITY Miami, taking place from March 31 to April 2, 2027, at the Faena Hotel & Forum in Miami Beach. The summit will convene investors, policymakers, innovators and business executives from around the world to examine the forces transforming the global economy and identify the opportunities…",
+      "url": "https://saudigazette.com.sa/article/666787/saudi-arabia/fii-priority-miami-2027-set-to-discuss-shifts-in-global-economic-power",
+      "source": {
+        "id": "saudi-gazette",
+        "name": "Saudi Gazette",
+        "verified": true,
+        "saudiOnly": true,
+        "priority": 2
+      },
+      "publishedAt": "2026-12-07T12:50:10.000Z",
+      "image": "https://saudigazette.com.sa/saudigazette/uploads/images/2026/12/07/2805534.webp",
+      "tags": [
+        "SAUDI ARABIA"
+      ],
+      "lang": "en",
+      "category": "economy",
+      "alsoBy": []
     }
   ]
 }
