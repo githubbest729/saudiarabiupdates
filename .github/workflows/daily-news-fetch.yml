@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: news-fetch
@@ -29,34 +30,60 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies (if any)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f package.json ]; then
+            npm install --no-audit --no-fund
+          fi
 
       - name: Fetch and filter latest Saudi news
+        id: fetch
+        continue-on-error: true
         run: npm run fetch:news
 
-      - name: Commit updated feed only if headlines changed
+      - name: Commit updated feed and health state
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if git diff --quiet -- data/daily-news.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No feed changes; skipping commit and deploy."
+          FEED_CHANGED=false
+          if [ -n "$(git status --porcelain -- data/daily-news.json)" ]; then
+            FEED_CHANGED=true
+          fi
+          echo "feed_changed=$FEED_CHANGED" >> "$GITHUB_OUTPUT"
+
+          if [ -z "$(git status --porcelain -- data/daily-news.json data/feed-health.json)" ]; then
+            echo "No changes to commit."
             exit 0
           fi
 
-          git pull --rebase origin main
-          git add data/daily-news.json
+          # Stage and commit BEFORE rebasing so git pull --rebase never fails on unstaged changes.
+          git add -A -- data/daily-news.json data/feed-health.json
           git commit -m "chore(news): update edition $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase origin main
           git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Alert on broken RSS feeds (3+ consecutive failures)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f scripts/report-feed-health.mjs ]; then
+            node scripts/report-feed-health.mjs
+          fi
 
       - name: Trigger GitHub Pages deploy
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.feed_changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml
+
+      - name: Fail job if news fetch failed
+        if: steps.fetch.outcome != 'success'
+        run: |
+          echo "News fetch failed (health state recorded and alerts processed)."
+          exit 1
