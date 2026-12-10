@@ -216,6 +216,7 @@ export function buildIndex(articles) {
     index.push({
       id: String(a.id),
       category: typeof a.category === 'string' ? a.category : '',
+      lang: a.lang === 'ar' ? 'ar' : 'en',
       ts,
       title,
       hay: normalizeText(parts.join(' '))
@@ -226,10 +227,11 @@ export function buildIndex(articles) {
 }
 
 /** All query words must match (substring). Title hits rank higher. Returns article ids. */
-export function searchIndex(index, { query = '', category = 'all' } = {}) {
+export function searchIndex(index, { query = '', category = 'all', lang = 'all' } = {}) {
   if (!Array.isArray(index) || !index.length) return [];
 
   const cat = typeof category === 'string' && category ? category : 'all';
+  const langFilter = lang === 'en' || lang === 'ar' ? lang : 'all';
   const normalizedQuery = typeof query === 'string' ? normalizeText(query) : '';
   const tokens = normalizedQuery ? [...new Set(normalizedQuery.split(/\s+/).filter(Boolean))] : [];
   const hits = [];
@@ -237,6 +239,7 @@ export function searchIndex(index, { query = '', category = 'all' } = {}) {
   for (const entry of index) {
     if (!entry) continue;
     if (cat !== 'all' && entry.category !== cat) continue;
+    if (langFilter !== 'all' && entry.lang !== langFilter) continue;
 
     let score = 0;
     let ok = true;
@@ -276,8 +279,8 @@ export function createEngine({ hash32 = hash32JS } = {}) {
       if (typeof name !== 'string' || !name) return;
       sets.set(name, buildIndex(articles));
     },
-    search({ set = 'feed', query = '', category = 'all' } = {}) {
-      return searchIndex(sets.get(set) || [], { query, category });
+    search({ set = 'feed', query = '', category = 'all', lang = 'all' } = {}) {
+      return searchIndex(sets.get(set) || [], { query, category, lang });
     }
   };
 }
