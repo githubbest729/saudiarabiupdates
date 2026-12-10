@@ -59,7 +59,11 @@ const STRINGS = Object.freeze({
     cat_economy: 'Economy / Business',
     cat_tech: 'Tech',
     cat_culture: 'Culture',
-    cat_sports: 'Sports'
+    cat_sports: 'Sports',
+    langAll: 'All',
+    translate: 'Translate',
+    translating: 'Translating...',
+    showOriginal: 'Show original'
   }),
   ar: Object.freeze({
     offline: 'أنت غير متصل بالإنترنت. تُعرض العناوين المحفوظة.',
@@ -110,7 +114,11 @@ const STRINGS = Object.freeze({
     cat_economy: 'الاقتصاد والأعمال',
     cat_tech: 'التقنية',
     cat_culture: 'الثقافة',
-    cat_sports: 'الرياضة'
+    cat_sports: 'الرياضة',
+    langAll: 'الكل',
+    translate: 'ترجمة',
+    translating: 'جارٍ الترجمة...',
+    showOriginal: 'عرض الأصل'
   })
 });
 
