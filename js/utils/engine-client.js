@@ -8,18 +8,19 @@ export function createEngineClient({ workerUrl, wasm = false, wasmUrl } = {}) {
   let seq = 0;
   const pending = new Map();
   let ready = null;
-  let fallback = null;
+  let fallbackPromise = null;
 
-  async function getFallback() {
-    if (!fallback) {
-      const [{ createEngine }, { loadHasher }] = await Promise.all([
+  function getFallback() {
+    if (!fallbackPromise) {
+      fallbackPromise = Promise.all([
         import('./data-engine.js'),
         import('../../wasm/loader.js')
-      ]);
-      const hasher = await loadHasher({ url: wasmUrl, enabled: wasm });
-      fallback = createEngine({ hash32: hasher.hash32 });
+      ]).then(async ([{ createEngine }, { loadHasher }]) => {
+        const hasher = await loadHasher({ url: wasmUrl, enabled: wasm });
+        return createEngine({ hash32: hasher.hash32 });
+      });
     }
-    return fallback;
+    return fallbackPromise;
   }
 
   function failWorker(error) {
@@ -48,6 +49,7 @@ export function createEngineClient({ workerUrl, wasm = false, wasmUrl } = {}) {
 
   function post(type, payload) {
     return new Promise((resolve, reject) => {
+      if (!worker) return reject(new Error('WORKER_DEAD'));
       const id = ++seq;
       pending.set(id, { resolve, reject });
       worker.postMessage({ id, type, payload });
