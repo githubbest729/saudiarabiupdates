@@ -2,13 +2,15 @@
  * Minimal i18n (English + Arabic). Elements opt in with:
  *   data-i18n="key"              -> textContent
  *   data-i18n-placeholder="key"  -> placeholder attribute
+ *   data-i18n-aria-label="key"   -> aria-label attribute
+ *   data-i18n-title="key"        -> title attribute
  * Arabic switches <html lang="ar-SA" dir="rtl">.
  */
 
 import { prefs } from './storage.js';
 
-const STRINGS = {
-  en: {
+const STRINGS = Object.freeze({
+  en: Object.freeze({
     offline: 'You are offline. Showing saved headlines.',
     tagline: 'Verified KSA news, twice daily',
     loading: 'Loading latest edition...',
@@ -58,8 +60,8 @@ const STRINGS = {
     cat_tech: 'Tech',
     cat_culture: 'Culture',
     cat_sports: 'Sports'
-  },
-  ar: {
+  }),
+  ar: Object.freeze({
     offline: 'أنت غير متصل بالإنترنت. تُعرض العناوين المحفوظة.',
     tagline: 'أخبار سعودية موثوقة، مرتين يوميًا',
     loading: 'جارٍ تحميل آخر إصدار...',
@@ -109,48 +111,121 @@ const STRINGS = {
     cat_tech: 'التقنية',
     cat_culture: 'الثقافة',
     cat_sports: 'الرياضة'
-  }
-};
+  })
+});
 
 let current = 'en';
+
+function hasOwn(obj, key) {
+  return obj != null && Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+function parseLang(value) {
+  if (typeof value !== 'string') return null;
+  const lower = value.trim().toLowerCase();
+  if (lower === 'ar' || lower.startsWith('ar-')) return 'ar';
+  if (lower === 'en' || lower.startsWith('en-')) return 'en';
+  return null;
+}
+
+function readSavedLang() {
+  try {
+    return parseLang(prefs.get('lang'));
+  } catch {
+    return null;
+  }
+}
+
+function saveLang(lang) {
+  try {
+    prefs.set('lang', lang);
+  } catch {
+    /* ignore storage failures in restricted browsing modes */
+  }
+}
 
 export function getLang() {
   return current;
 }
 
 export function t(key, vars) {
-  let s = STRINGS[current]?.[key] ?? STRINGS.en[key] ?? key;
-  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
-  return s;
+  if (typeof key !== 'string' || !key) return '';
+  const dict = STRINGS[current] || STRINGS.en;
+  let text = hasOwn(dict, key)
+    ? dict[key]
+    : (hasOwn(STRINGS.en, key) ? STRINGS.en[key] : key);
+
+  if (vars && typeof vars === 'object') {
+    text = text.replace(/\{(\w+)\}/g, (match, name) => {
+      if (!hasOwn(vars, name) || vars[name] == null) return match;
+      return String(vars[name]);
+    });
+  }
+  return text;
 }
 
 export function categoryLabel(category) {
-  return t(`cat_${category}`);
+  if (typeof category !== 'string') return '';
+  const trimmed = category.trim();
+  if (!trimmed) return '';
+  const key = `cat_${trimmed}`;
+  const dict = STRINGS[current] || STRINGS.en;
+  if (hasOwn(dict, key) || hasOwn(STRINGS.en, key)) {
+    return t(key);
+  }
+  return trimmed;
 }
 
 /** Apply translations to the document (or a subtree). */
-export function applyI18n(root = document) {
-  root.querySelectorAll('[data-i18n]').forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
-  });
-  root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-    el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder));
-  });
+export function applyI18n(root = typeof document !== 'undefined' ? document : null) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+
+  const applyText = (el) => {
+    const key = el.dataset?.i18n;
+    if (key) el.textContent = t(key);
+  };
+  const applyPlaceholder = (el) => {
+    const key = el.dataset?.i18nPlaceholder;
+    if (key) el.setAttribute('placeholder', t(key));
+  };
+  const applyAriaLabel = (el) => {
+    const key = el.dataset?.i18nAriaLabel;
+    if (key) el.setAttribute('aria-label', t(key));
+  };
+  const applyTitle = (el) => {
+    const key = el.dataset?.i18nTitle;
+    if (key) el.setAttribute('title', t(key));
+  };
+
+  if (typeof Element !== 'undefined' && root instanceof Element) {
+    applyText(root);
+    applyPlaceholder(root);
+    applyAriaLabel(root);
+    applyTitle(root);
+  }
+
+  root.querySelectorAll('[data-i18n]').forEach(applyText);
+  root.querySelectorAll('[data-i18n-placeholder]').forEach(applyPlaceholder);
+  root.querySelectorAll('[data-i18n-aria-label]').forEach(applyAriaLabel);
+  root.querySelectorAll('[data-i18n-title]').forEach(applyTitle);
 }
 
 /** Set language, persist it, update <html lang/dir> and re-translate static text. */
 export function setLang(lang, { persist = true } = {}) {
-  current = lang === 'ar' ? 'ar' : 'en';
-  const html = document.documentElement;
-  html.lang = current === 'ar' ? 'ar-SA' : 'en';
-  html.dir = current === 'ar' ? 'rtl' : 'ltr';
-  if (persist) prefs.set('lang', current);
+  current = parseLang(lang) || 'en';
+  if (typeof document !== 'undefined' && document.documentElement) {
+    const html = document.documentElement;
+    html.lang = current === 'ar' ? 'ar-SA' : 'en';
+    html.dir = current === 'ar' ? 'rtl' : 'ltr';
+  }
+  if (persist) saveLang(current);
   applyI18n();
   return current;
 }
 
 export function initLang(urlLang) {
-  const saved = prefs.get('lang');
-  const wanted = urlLang === 'ar' || urlLang === 'en' ? urlLang : saved;
-  return setLang(wanted === 'ar' ? 'ar' : 'en', { persist: Boolean(urlLang) || Boolean(saved) });
+  const fromUrl = parseLang(urlLang);
+  const saved = readSavedLang();
+  const wanted = fromUrl || saved || 'en';
+  return setLang(wanted, { persist: Boolean(fromUrl) });
 }
