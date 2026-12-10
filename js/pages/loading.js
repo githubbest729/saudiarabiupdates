@@ -3,11 +3,25 @@
   'use strict';
 
   var redirected = false;
+  var handoffTimer = null;
+  var safetyTimer = null;
+
   var reducedMotion =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HANDOFF_DELAY_MS = reducedMotion ? 150 : 600;
   var MAX_WAIT_MS = 3000;
+
+  function clearTimers() {
+    if (handoffTimer !== null) {
+      window.clearTimeout(handoffTimer);
+      handoffTimer = null;
+    }
+    if (safetyTimer !== null) {
+      window.clearTimeout(safetyTimer);
+      safetyTimer = null;
+    }
+  }
 
   function resolveTargetUrl() {
     try {
@@ -22,9 +36,12 @@
 
   function redirect() {
     if (redirected) return;
+    clearTimers();
+
     var target = resolveTargetUrl();
     // Guard against an accidental reload loop if this script is ever loaded on index.html.
     if (target === window.location.href) return;
+
     redirected = true;
     try {
       window.location.replace(target);
@@ -33,16 +50,24 @@
     }
   }
 
-  var safetyTimer = window.setTimeout(redirect, MAX_WAIT_MS);
-
   function scheduleRedirect() {
-    window.clearTimeout(safetyTimer);
-    window.setTimeout(redirect, HANDOFF_DELAY_MS);
+    clearTimers();
+    handoffTimer = window.setTimeout(redirect, HANDOFF_DELAY_MS);
   }
+
+  safetyTimer = window.setTimeout(redirect, MAX_WAIT_MS);
 
   if (document.readyState === 'complete') {
     scheduleRedirect();
   } else {
     window.addEventListener('load', scheduleRedirect, { once: true });
   }
+
+  window.addEventListener('pagehide', clearTimers);
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) {
+      redirected = false;
+      scheduleRedirect();
+    }
+  });
 })();
