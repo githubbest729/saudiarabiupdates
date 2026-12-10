@@ -56,15 +56,12 @@
   <link rel="icon" href="./favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png">
   <link rel="icon" type="image/svg+xml" href="./assets/svg/logo-master.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152.png">
   <link rel="mask-icon" href="./assets/svg/logo-master.svg" color="#006C35">
 
   <!-- ===== Performance hints ===== -->
-  <link rel="preload" href="./css/styles.css" as="style">
-  <link rel="preload" href="./data/daily-news.json" as="fetch" crossorigin="anonymous">
   <link rel="modulepreload" href="./js/main.js">
   <link rel="stylesheet" href="./css/styles.css">
 
@@ -190,6 +187,12 @@
         <li><button class="chip" type="button" data-category="sports" aria-pressed="false">Sports</button></li>
       </ul>
     </nav>
+
+    <div class="lang-filter" role="group" aria-label="Article language" data-lang-filter>
+      <button type="button" class="chip is-active" data-article-lang="all" aria-pressed="true" data-i18n="langAll">All</button>
+      <button type="button" class="chip" data-article-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="chip" data-article-lang="ar" aria-pressed="false">عربي</button>
+    </div>
 
     <!-- Pull-to-refresh indicator -->
     <div id="ptr" class="ptr" aria-hidden="true">
