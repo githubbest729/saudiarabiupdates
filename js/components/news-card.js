@@ -10,6 +10,15 @@ const ICONS = {
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'
 };
 
+const CATEGORY_PLACEHOLDERS = {
+  national: './assets/placeholders/national.svg',
+  'vision-2030': './assets/placeholders/vision-2030.svg',
+  economy: './assets/placeholders/economy.svg',
+  tech: './assets/placeholders/tech.svg',
+  culture: './assets/placeholders/culture.svg',
+  sports: './assets/placeholders/sports.svg'
+};
+
 function safeHttpUrl(raw) {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
@@ -94,23 +103,33 @@ export function createNewsCard(article, { saved = false, onToggleSave, onShare }
   if (item.id != null) card.dataset.id = String(item.id);
   if (typeof item.category === 'string' && item.category) card.dataset.category = item.category;
 
-  if (imageUrl) {
-    const media = articleUrl ? externalLink(articleUrl, 'card__media') : el('div', 'card__media');
-    if (articleUrl) {
-      media.tabIndex = -1;
-      media.setAttribute('aria-hidden', 'true');
-    }
-    const img = document.createElement('img');
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.referrerPolicy = 'no-referrer';
-    // Attach error handler before setting src so cached failures still clean up.
-    img.addEventListener('error', () => media.remove(), { once: true });
-    img.src = imageUrl;
-    media.appendChild(img);
-    card.appendChild(media);
+  const placeholderUrl = CATEGORY_PLACEHOLDERS[item.category] || CATEGORY_PLACEHOLDERS.national;
+  const media = articleUrl ? externalLink(articleUrl, 'card__media') : el('div', 'card__media');
+  if (articleUrl) {
+    media.tabIndex = -1;
+    media.setAttribute('aria-hidden', 'true');
   }
+
+  const img = document.createElement('img');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.referrerPolicy = 'no-referrer';
+
+  if (imageUrl) {
+    // If a publisher blocks hotlinking or the image 404s, swap once to the local SVG.
+    img.addEventListener('error', () => {
+      img.addEventListener('error', () => media.remove(), { once: true });
+      img.src = placeholderUrl;
+    }, { once: true });
+    img.src = imageUrl;
+  } else {
+    img.addEventListener('error', () => media.remove(), { once: true });
+    img.src = placeholderUrl;
+  }
+
+  media.appendChild(img);
+  card.appendChild(media);
 
   const body = el('div', 'card__body');
 
