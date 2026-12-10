@@ -20,17 +20,24 @@ import { initShareModal } from './components/share-modal.js';
 import { initThemeToggle } from './components/theme-toggle.js';
 
 const $ = (selector) => document.querySelector(selector);
+const VALID_ARTICLE_LANGS = ['all', 'en', 'ar'];
+
+function normalizeArticleLang(value) {
+  return VALID_ARTICLE_LANGS.includes(value) ? value : 'all';
+}
 
 const state = {
   config: null,
   flags: null,
   category: 'all',
+  articleLang: 'all',
   query: '',
   view: 'feed', // 'feed' | 'saved'
   meta: null,
   byId: new Map(),
   savedById: new Map(),
   refreshing: false,
+  queuedRefresh: null,
   lastRefreshAt: 0,
   renderToken: 0
 };
@@ -38,6 +45,8 @@ const state = {
 let engine;
 let filterBar;
 let share;
+let clockTimer = null;
+let tickClock = null;
 
 /* ---------- Toasts ---------- */
 
@@ -57,7 +66,6 @@ async function fetchText(url, { cache = 'default', timeoutMs = 15000, credential
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    // "same-origin" matches <link rel="preload" as="fetch" crossorigin> in index.html so the preload is reused.
     const response = await fetch(url, { cache, signal: controller.signal, credentials });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.text();
@@ -79,7 +87,11 @@ async function fetchFeedText({ manual }) {
 }
 
 async function refresh({ manual = false } = {}) {
-  if (state.refreshing) return;
+  if (state.refreshing) {
+    if (manual) state.queuedRefresh = { manual: true };
+    return;
+  }
+
   const minGap = (state.config.refresh?.minIntervalSeconds ?? 60) * 1000;
   if (manual && Date.now() - state.lastRefreshAt < Math.min(minGap, 5000)) return;
 
@@ -107,6 +119,10 @@ async function refresh({ manual = false } = {}) {
     state.refreshing = false;
     $('#refresh-btn')?.classList.remove('is-spinning');
     $('#news-feed')?.setAttribute('aria-busy', 'false');
+
+    const queued = state.queuedRefresh;
+    state.queuedRefresh = null;
+    if (queued) refresh(queued);
   }
 }
 
@@ -116,8 +132,10 @@ function showLoadError() {
   feed?.replaceChildren();
   if (empty) {
     empty.hidden = false;
-    empty.querySelector('h2').textContent = t('loadError');
-    empty.querySelector('p').textContent = '';
+    const h2 = empty.querySelector('h2');
+    const p = empty.querySelector('p');
+    if (h2) h2.textContent = t('loadError');
+    if (p) p.textContent = '';
   }
 }
 
@@ -126,7 +144,12 @@ function showLoadError() {
 async function render() {
   const token = ++state.renderToken;
   const useSaved = state.view === 'saved';
-  const ids = await engine.search({ set: useSaved ? 'saved' : 'feed', query: state.query, category: state.category });
+  const ids = await engine.search({
+    set: useSaved ? 'saved' : 'feed',
+    query: state.query,
+    category: state.category,
+    lang: state.articleLang
+  });
   if (token !== state.renderToken) return; // a newer render superseded this one
 
   const source = useSaved ? state.savedById : state.byId;
@@ -143,8 +166,10 @@ async function render() {
   if (empty) {
     empty.hidden = articles.length > 0;
     if (!articles.length) {
-      empty.querySelector('h2').textContent = useSaved && !state.query ? t('savedEmpty') : t('emptyTitle');
-      empty.querySelector('p').textContent = useSaved && !state.query ? '' : t('emptyBody');
+      const h2 = empty.querySelector('h2');
+      const p = empty.querySelector('p');
+      if (h2) h2.textContent = useSaved && !state.query ? t('savedEmpty') : t('emptyTitle');
+      if (p) p.textContent = useSaved && !state.query ? '' : t('emptyBody');
     }
   }
 
@@ -160,7 +185,9 @@ function updateLastUpdated() {
   if (!node || !state.meta) return;
   const lang = getLang();
   const parts = [];
-  if (state.meta.generatedAt) parts.push(t('updatedAt', { when: formatKSA(state.meta.generatedAt, { lang, withZone: true }) }));
+  if (state.meta.generatedAt) {
+    parts.push(t('updatedAt', { when: formatKSA(state.meta.generatedAt, { lang, withZone: true }) }));
+  }
   const staleMs = (state.config.staleAfterHours ?? 14) * 3600 * 1000;
   const stale = state.meta.ageMs != null && state.meta.ageMs > staleMs;
   if (stale) parts.push(t('stale'));
@@ -191,10 +218,10 @@ function syncSaved(list) {
 /* ---------- UI wiring ---------- */
 
 function setView(view, { skipRender = false } = {}) {
-  state.view = view;
+  state.view = view === 'saved' ? 'saved' : 'feed';
   const btn = $('#saved-toggle');
-  btn?.setAttribute('aria-pressed', String(view === 'saved'));
-  const label = view === 'saved' ? t('showFeed') : t('showSaved');
+  btn?.setAttribute('aria-pressed', String(state.view === 'saved'));
+  const label = state.view === 'saved' ? t('showFeed') : t('showSaved');
   btn?.setAttribute('aria-label', label);
   if (btn) btn.title = label;
   syncUrl();
@@ -209,10 +236,18 @@ function setCategory(category) {
   return render();
 }
 
+function setArticleLang(lang) {
+  state.articleLang = normalizeArticleLang(lang);
+  filterBar?.setLang?.(state.articleLang);
+  syncUrl();
+  return render();
+}
+
 function initSearch() {
   const input = $('#search-input');
   const clear = $('#search-clear');
   const form = $('#search-form');
+  if (!input || !clear || !form) return;
   let timer;
 
   const apply = () => {
@@ -287,13 +322,15 @@ function initPullToRefresh() {
 function initClock() {
   const node = $('#ksa-clock');
   if (!node) return;
-  const tick = () => {
+  tickClock = () => {
     const now = new Date();
     node.textContent = ksaClock(now, getLang());
     node.dateTime = toKSAISO(now);
   };
-  tick();
-  setInterval(tick, 30000);
+  tickClock();
+  if (clockTimer == null) {
+    clockTimer = setInterval(() => tickClock?.(), 30000);
+  }
 }
 
 function initConnectivity() {
@@ -312,9 +349,10 @@ function initConnectivity() {
 function initLanguageToggle() {
   const btn = $('#lang-toggle');
   if (!btn) return;
+  const span = btn.querySelector('span');
   const sync = () => {
     const toArabic = getLang() !== 'ar';
-    btn.querySelector('span').textContent = toArabic ? 'ع' : 'EN';
+    if (span) span.textContent = toArabic ? 'ع' : 'EN';
     btn.setAttribute('aria-label', t(toArabic ? 'switchToArabic' : 'switchToEnglish'));
     btn.title = toArabic ? 'العربية' : 'English';
   };
@@ -323,10 +361,10 @@ function initLanguageToggle() {
     setLang(getLang() === 'ar' ? 'en' : 'ar');
     filterBar?.relabel();
     sync();
-    initClock();
+    tickClock?.();
     updateLastUpdated();
-    setView(state.view);
     syncUrl();
+    await render();
   });
 }
 
@@ -336,6 +374,8 @@ function readUrlState() {
   const params = new URLSearchParams(location.search);
   const category = params.get('category');
   if (VALID_CATEGORIES.includes(category)) state.category = category;
+  const articleLang = params.get('articleLang') || params.get('langFilter');
+  if (articleLang) state.articleLang = normalizeArticleLang(articleLang);
   if (params.get('view') === 'saved') state.view = 'saved';
   // Web Share Target (manifest share_target) delivers ?title=&text=&url=
   const q = params.get('q') || params.get('title') || params.get('text') || '';
@@ -346,6 +386,7 @@ function readUrlState() {
 function syncUrl() {
   const params = new URLSearchParams();
   if (state.category !== 'all') params.set('category', state.category);
+  if (state.articleLang !== 'all') params.set('articleLang', state.articleLang);
   if (state.view === 'saved') params.set('view', 'saved');
   if (state.query) params.set('q', state.query);
   if (getLang() === 'ar') params.set('lang', 'ar');
@@ -395,8 +436,20 @@ async function init() {
   else initLanguageToggle();
   if (!flags.bookmarks) $('#saved-toggle')?.remove();
 
-  filterBar = initFilterBar($('#filter-bar'), { onChange: (category) => setCategory(category) });
+  filterBar = initFilterBar($('#filter-bar'), {
+    onChange: (category, meta = {}) => {
+      state.category = VALID_CATEGORIES.includes(category) ? category : 'all';
+      filterBar?.setActive(state.category);
+      if (meta && 'lang' in meta) {
+        state.articleLang = normalizeArticleLang(meta.lang);
+      }
+      syncUrl();
+      return render();
+    },
+    onLangChange: (lang) => setArticleLang(lang)
+  });
   filterBar.setActive(state.category);
+  filterBar.setLang?.(state.articleLang);
   initSearch();
   initClock();
   initConnectivity();
