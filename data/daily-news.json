@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T03:00:00.000Z",
+  "generatedAtKSA": "2026-12-09T06:00:00+03:00",
+  "timezone": "Asia/Riyadh",
+  "edition": "2026-12-09-AM",
+  "sample": true,
+  "sources": [
+    { "id": "arab-news-ksa", "name": "Arab News", "homepage": "https://www.arabnews.com/saudiarabia", "verified": true, "saudiOnly": true, "priority": 1 },
+    { "id": "saudi-gazette", "name": "Saudi Gazette", "homepage": "https://saudigazette.com.sa/", "verified": true, "saudiOnly": true, "priority": 2 },
+    { "id": "spa", "name": "Saudi Press Agency (SPA)", "homepage": "https://www.spa.gov.sa/en", "verified": true, "saudiOnly": true, "priority": 0 },
+    { "id": "asharq-al-awsat", "name": "Asharq Al-Awsat", "homepage": "https://english.aawsat.com/", "verified": true, "saudiOnly": false, "priority": 3 },
+    { "id": "al-arabiya-ksa", "name": "Al Arabiya", "homepage": "https://english.alarabiya.net/", "verified": true, "saudiOnly": false, "priority": 4 }
+  ],
+  "stats": { "note": "PLACEHOLDER EDITION: illustrative headlines for layout and offline testing only. Links point to publisher section pages. Run `npm run fetch:news` or the daily GitHub Action to replace this file with real stories." },
+  "articles": [
+    {
+      "id": "sample-1",
+      "title": "Sample: Riyadh digital economy forum headline appears here",
+      "summary": "Placeholder story used to preview the card layout. The daily fetch replaces this file with real stories linked to the original publishers.",
+      "url": "https://www.arabnews.com/saudiarabia?sample=1",
+      "source": { "id": "arab-news-ksa", "name": "Arab News", "verified": true, "saudiOnly": true, "priority": 1 },
+      "category": "tech",
+      "publishedAt": "2026-12-09T02:45:00.000Z",
+      "image": null,
+      "tags": ["sample", "Riyadh"],
+      "lang": "en"
+    },
+    {
+      "id": "sample-2",
+      "title": "Sample: Vision 2030 giga-project milestone headline appears here",
+      "summary": "Placeholder story for the Vision 2030 category. Neom, Qiddiya, Diriyah and Red Sea Global stories are routed here by the categoriser.",
+      "url": "https://saudigazette.com.sa/?sample=2",
+      "source": { "id": "saudi-gazette", "name": "Saudi Gazette", "verified": true, "saudiOnly": true, "priority": 2 },
+      "category": "vision-2030",
+      "publishedAt": "2026-12-09T02:10:00.000Z",
+      "image": null,
+      "tags": ["sample", "Vision 2030"],
+      "lang": "en"
+    },
+    {
+      "id": "sample-3",
+      "title": "Sample: Tadawul market wrap and Aramco headline appears here",
+      "summary": "Placeholder story for the Economy / Business category, covering Tadawul, Aramco, oil and investment news.",
+      "url": "https://english.aawsat.com/?sample=3",
+      "source": { "id": "asharq-al-awsat", "name": "Asharq Al-Awsat", "verified": true, "saudiOnly": false, "priority": 3 },
+      "category": "economy",
+      "publishedAt": "2026-12-09T01:30:00.000Z",
+      "image": null,
+      "tags": ["sample", "Tadawul", "Aramco"],
+      "lang": "en"
+    },
+    {
+      "id": "sample-4",
+      "title": "Sample: Jeddah cultural festival headline appears here",
+      "summary": "Placeholder story for the Culture category: heritage, museums, festivals, film and tourism.",
+      "url": "https://english.alarabiya.net/?sample=4",
+      "source": { "id": "al-arabiya-ksa", "name": "Al Arabiya", "verified": true, "saudiOnly": false, "priority": 4 },
+      "category": "culture",
+      "publishedAt": "2026-12-09T00:55:00.000Z",
+      "image": null,
+      "tags": ["sample", "Jeddah"],
+      "lang": "en"
+    },
+    {
+      "id": "sample-5",
+      "title": "Sample: Saudi Pro League matchday headline appears here",
+      "summary": "Placeholder story for the Sports category. Football, motorsport and major events in the Kingdom are routed here.",
+      "url": "https://www.arabnews.com/saudiarabia?sample=5",
+      "source": { "id": "arab-news-ksa", "name": "Arab News", "verified": true, "saudiOnly": true, "priority": 1 },
+      "category": "sports",
+      "publishedAt": "2026-12-08T22:20:00.000Z",
+      "image": null,
+      "tags": ["sample", "Saudi Pro League"],
+      "lang": "en"
+    },
+    {
+      "id": "sample-6",
+      "title": "Sample: Ministry announcement headline appears here",
+      "summary": "Placeholder story for the National category: government, ministries, Hajj and Umrah, healthcare and education.",
+      "url": "https://www.spa.gov.sa/en?sample=6",
+      "source": { "id": "spa", "name": "Saudi Press Agency (SPA)", "verified": true, "saudiOnly": true, "priority": 0 },
+      "category": "national",
+      "publishedAt": "2026-12-08T20:00:00.000Z",
+      "image": null,
+      "tags": ["sample", "KSA"],
+      "lang": "en"
+    },
+    {
+      "id": "sample-7",
+      "title": "عينة: عنوان خبر سعودي يظهر هنا لاختبار العرض من اليمين إلى اليسار",
+      "summary": "خبر تجريبي لمعاينة تنسيق البطاقة باللغة العربية. سيستبدل الجلب اليومي هذا الملف بأخبار حقيقية من الناشرين الأصليين في السعودية.",
+      "url": "https://www.okaz.com.sa/?sample=7",
+      "source": { "id": "okaz", "name": "Okaz", "verified": true, "saudiOnly": true, "priority": 5 },
+      "category": "national",
+      "publishedAt": "2026-12-08T18:30:00.000Z",
+      "image": null,
+      "tags": ["sample", "السعودية"],
+      "lang": "ar"
+    }
+  ]
+}

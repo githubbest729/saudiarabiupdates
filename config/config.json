@@ -1,0 +1,17 @@
+{
+  "siteUrl": "https://[YOUR_DOMAIN]",
+  "timezone": "Asia/Riyadh",
+  "dataUrl": "/data/daily-news.json",
+  "flagsUrl": "/data/feature-flags.json",
+  "analyticsConfigUrl": "/config/analytics-config.json",
+  "proxyEndpoint": "",
+  "proxyTimeoutMs": 10000,
+  "maxArticles": 200,
+  "staleAfterHours": 14,
+  "refresh": {
+    "minIntervalSeconds": 60,
+    "autoRefreshMinutes": 30
+  },
+  "wasmUrl": "/wasm/fnv1a.wasm",
+  "_comment": "proxyEndpoint: set to your serverless function to enable live manual refresh, e.g. /api/news (Vercel), /.netlify/functions/news (Netlify) or https://news.[YOUR_DOMAIN]/ (Cloudflare Worker). Leave empty to use the twice-daily static edition."
+}

@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Marks everything under js/ as ES modules so Node (tests, fetch script, serverless proxy) and browsers share the same code."
+}

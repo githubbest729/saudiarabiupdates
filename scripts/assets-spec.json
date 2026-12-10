@@ -1,0 +1,28 @@
+{
+  "description": "Every binary asset produced by scripts/generate-assets.js. 'from' names an SVG in assets/svg (without extension). 'fit: tile' centres the logo on a solid emerald canvas (Windows tiles / store graphics). tests/manifest.test.mjs checks that every image referenced by the HTML, manifests and browserconfig is either listed here or already exists.",
+  "brand": "#006C35",
+  "outputs": [
+    { "out": "favicon-16x16.png", "from": "logo-master", "width": 16, "height": 16 },
+    { "out": "favicon-32x32.png", "from": "logo-master", "width": 32, "height": 32 },
+    { "out": "favicon-48x48.png", "from": "logo-master", "width": 48, "height": 48 },
+    { "out": "favicon.ico", "kind": "ico", "sizes": [16, 32, 48] },
+    { "out": "apple-touch-icon.png", "from": "logo-maskable", "width": 180, "height": 180 },
+    { "out": "icons/icon-152.png", "from": "logo-master", "width": 152, "height": 152 },
+    { "out": "icons/icon-180.png", "from": "logo-master", "width": 180, "height": 180 },
+    { "out": "icons/icon-192.png", "from": "logo-master", "width": 192, "height": 192 },
+    { "out": "icons/icon-512.png", "from": "logo-master", "width": 512, "height": 512 },
+    { "out": "icons/icon-maskable-192.png", "from": "logo-maskable", "width": 192, "height": 192 },
+    { "out": "icons/icon-maskable-512.png", "from": "logo-maskable", "width": 512, "height": 512 },
+    { "out": "icons/mstile-70x70.png", "from": "logo-master", "width": 70, "height": 70, "fit": "tile" },
+    { "out": "icons/mstile-150x150.png", "from": "logo-master", "width": 150, "height": 150, "fit": "tile" },
+    { "out": "icons/mstile-310x150.png", "from": "logo-master", "width": 310, "height": 150, "fit": "tile" },
+    { "out": "icons/mstile-310x310.png", "from": "logo-master", "width": 310, "height": 310, "fit": "tile" },
+    { "out": "assets/og-image.png", "from": "og-image", "width": 1200, "height": 630, "maxBytes": 300000 },
+    { "out": "assets/social-share.png", "copyOf": "assets/og-image.png" },
+    { "out": "assets/twitter-card.png", "from": "twitter-card", "width": 1200, "height": 600, "maxBytes": 300000 },
+    { "out": "assets/splash-screen.png", "from": "splash-screen", "width": 1125, "height": 2436 },
+    { "out": "assets/screenshots/screenshot-narrow.png", "from": "screenshot-narrow", "width": 540, "height": 720 },
+    { "out": "assets/screenshots/screenshot-wide.png", "from": "screenshot-wide", "width": 1280, "height": 720 },
+    { "out": "assets/store-promo/feature-graphic.png", "from": "promo-banner", "width": 1024, "height": 500 }
+  ]
+}

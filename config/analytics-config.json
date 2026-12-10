@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "provider": "plausible",
+  "respectDoNotTrack": true,
+  "plausible": {
+    "domain": "",
+    "scriptSrc": "https://plausible.io/js/script.js"
+  },
+  "_comment": "Disabled by default. To enable: set data/feature-flags.json analytics=true, set enabled=true and fill plausible.domain, add the script host to script-src and connect-src in _headers, and update privacy.html to name the provider. Plausible is cookieless and collects no personal data."
+}
