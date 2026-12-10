@@ -1,5 +1,5 @@
 /**
- * Application entry point (loaded by index.html as <script type="module" src="/js/main.js">).
+ * Application entry point (loaded by index.html as <script type="module" src="./js/main.js">).
  * There is no separate app.js: this file is the single documented entry.
  *
  * Flow: load config + flags -> language/theme -> data engine (Web Worker) ->
@@ -190,7 +190,7 @@ function syncSaved(list) {
 
 /* ---------- UI wiring ---------- */
 
-function setView(view) {
+function setView(view, { skipRender = false } = {}) {
   state.view = view;
   const btn = $('#saved-toggle');
   btn?.setAttribute('aria-pressed', String(view === 'saved'));
@@ -198,6 +198,7 @@ function setView(view) {
   btn?.setAttribute('aria-label', label);
   if (btn) btn.title = label;
   syncUrl();
+  if (skipRender) return;
   return render();
 }
 
@@ -375,7 +376,8 @@ async function initAnalytics() {
 /* ---------- Boot ---------- */
 
 async function init() {
-  const [config, flags] = await Promise.all([loadConfig(), loadFlags()]);
+  const config = await loadConfig();
+  const flags = await loadFlags(config.flagsUrl);
   state.config = config;
   state.flags = flags;
 
@@ -418,7 +420,7 @@ async function init() {
     syncSaved(bookmarks.list());
   }
   applyI18n();
-  setView(state.view); // sets aria state; render happens after data arrives
+  setView(state.view, { skipRender: true }); // sets aria state; render happens after data arrives
 
   await refresh();
 
