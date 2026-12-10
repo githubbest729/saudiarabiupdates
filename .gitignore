@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.workbox/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Platform folders
+.vercel/
+.netlify/
+.wrangler/
+.firebase/
+.firebaserc
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Source maps are generated only inside dist/
+*.map
+
+# NOTE: generated icons, OG images and favicons ARE committed on purpose, so the repository
+# works on any static host without running `npm run generate:assets` first.
