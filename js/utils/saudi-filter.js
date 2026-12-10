@@ -70,15 +70,17 @@ export const STRONG_TERMS = Object.freeze([
   // Religion & pilgrimage
   'hajj', 'umrah', 'haramain', 'two holy mosques', 'masjid al-haram', "prophet's mosque",
   // Arabic
-  'السعودية', 'السعودي', 'المملكة العربية السعودية',
-  'الرياض', 'جدة', 'مكة', 'المدينة المنورة', 'الدمام',
-  'نيوم', 'رؤية 2030', 'أرامكو', 'صندوق الاستثمارات العامة',
-  'وكالة الأنباء السعودية', 'الحج', 'العمرة', 'سوق الأسهم السعودي'
+  'السعودية', 'السعودي', 'السعوديون', 'المملكة العربية السعودية', 'خادم الحرمين', 'ولي العهد',
+  'الرياض', 'جدة', 'مكة', 'المدينة المنورة', 'المدينة', 'الدمام', 'الخبر', 'الظهران', 'الجبيل',
+  'ينبع', 'تبوك', 'أبها', 'الطائف', 'حائل', 'جازان', 'نجران', 'العلا', 'القصيم', 'عسير', 'المنطقة الشرقية',
+  'نيوم', 'رؤية 2030', 'القدية', 'الدرعية', 'أرامكو', 'تداول', 'تاسي', 'سابك', 'معادن',
+  'صندوق الاستثمارات العامة', 'وكالة الأنباء السعودية', 'واس', 'سبق', 'عكاظ', 'الاقتصادية',
+  'الحج', 'العمرة', 'الحرمين', 'المسجد الحرام', 'المسجد النبوي', 'سوق الأسهم السعودي'
 ]);
 
 export const WEAK_TERMS = Object.freeze([
   'gulf', 'gcc', 'opec', 'opec+', 'red sea', 'holy mosque', 'al hilal', 'al nassr', 'al ittihad', 'al ahli',
-  'الخليج', 'أوبك', 'الهلال', 'النصر'
+  'الخليج', 'أوبك', 'الهلال', 'النصر', 'الاتحاد', 'الأهلي'
 ]);
 
 const CATEGORY_TERMS = {
@@ -86,31 +88,31 @@ const CATEGORY_TERMS = {
     'football', 'soccer', 'pro league', 'al hilal', 'al nassr', 'al ittihad', 'al ahli', 'fifa', 'world cup', 'afc',
     'formula 1', 'formula one', 'grand prix', 'tennis', 'golf', 'boxing', 'olympic', 'olympics', 'athlete', 'athletes',
     'tournament', 'esports', 'e-sports', 'sports', 'marathon', 'basketball', 'cricket', 'padel', 'ufc', 'wrestling',
-    'الدوري', 'كرة القدم', 'الهلال', 'النصر', 'رياضة', 'كأس العالم'
+    'الدوري', 'كرة القدم', 'الهلال', 'النصر', 'الاتحاد', 'الأهلي', 'رياضة', 'الرياضية', 'كأس العالم', 'بطولة'
   ],
   'vision-2030': [
     'vision 2030', 'neom', 'the line', 'red sea global', 'qiddiya', 'diriyah', 'expo 2030', 'public investment fund', 'pif',
     'giga-project', 'giga project', 'giga projects', 'gigaproject', 'amaala', 'trojena', 'sindalah', 'oxagon',
     'king salman park', 'riyadh metro', 'roshn', 'new murabba', 'mukaab', 'saudization', 'localization',
-    'رؤية 2030', 'نيوم', 'القدية', 'الدرعية', 'صندوق الاستثمارات العامة', 'روشن'
+    'رؤية 2030', 'نيوم', 'القدية', 'الدرعية', 'صندوق الاستثمارات العامة', 'روشن', 'مترو الرياض', 'توطين'
   ],
   tech: [
     'ai', 'artificial intelligence', 'technology', 'tech', 'digital', 'cyber', 'cybersecurity', 'startup', 'startups',
     'data center', 'data centre', 'sdaia', 'semiconductor', '5g', 'cloud', 'robot', 'robotics', 'software', 'fintech',
     'blockchain', 'drone', 'drones', 'satellite', 'space', 'quantum',
-    'الذكاء الاصطناعي', 'التقنية', 'تقنية', 'رقمي', 'الأمن السيبراني', 'الفضاء'
+    'الذكاء الاصطناعي', 'التقنية', 'تقنية', 'رقمي', 'الرقمية', 'الأمن السيبراني', 'الفضاء', 'ابتكار', 'بيانات'
   ],
   economy: [
     'economy', 'economic', 'gdp', 'tadawul', 'tasi', 'stock', 'stocks', 'market', 'markets', 'investment', 'invest',
     'investors', 'inflation', 'budget', 'aramco', 'oil', 'crude', 'opec', 'bank', 'banking', 'trade', 'business',
     'riyal', 'ipo', 'revenue', 'profit', 'earnings', 'fiscal', 'sukuk', 'bond', 'exports', 'imports', 'central bank',
-    'الاقتصاد', 'تداول', 'الأسهم', 'سوق', 'استثمار', 'ميزانية', 'أرامكو', 'النفط', 'بنك', 'ريال', 'تجارة'
+    'الاقتصاد', 'الاقتصادي', 'تداول', 'الأسهم', 'سوق', 'استثمار', 'الاستثمار', 'ميزانية', 'أرامكو', 'النفط', 'بنك', 'ريال', 'تجارة'
   ],
   culture: [
     'culture', 'cultural', 'heritage', 'art', 'arts', 'museum', 'festival', 'film', 'cinema', 'music', 'concert',
     'riyadh season', 'tourism', 'tourist', 'tourists', 'unesco', 'literature', 'book fair', 'exhibition', 'cuisine',
     'fashion', 'theatre', 'theater', 'biennale',
-    'ثقافة', 'تراث', 'متحف', 'مهرجان', 'فن', 'سياحة', 'موسم الرياض', 'معرض'
+    'ثقافة', 'الثقافة', 'تراث', 'التراث', 'متحف', 'مهرجان', 'فن', 'الفنون', 'سياحة', 'السياحة', 'موسم الرياض', 'معرض'
   ]
 };
 
@@ -249,7 +251,7 @@ function rank(a, b) {
   const la = summaryLengthOf(a);
   const lb = summaryLengthOf(b);
   if (la !== lb) return lb - la;
-  return tsOf(a) - tsOf(b);
+  return tsOf(b) - tsOf(a);
 }
 
 function addAlsoBy(target, candidate) {
