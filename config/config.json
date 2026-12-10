@@ -1,17 +1,17 @@
 {
-  "siteUrl": "https://githubbest729.github.io/saudiarabiupdates",
+  "siteUrl": "https://githubbest729.github.io/saudiarabiupdates/",
   "timezone": "Asia/Riyadh",
-  "dataUrl": "/saudiarabiupdates/data/daily-news.json",
-  "flagsUrl": "/saudiarabiupdates/data/feature-flags.json",
-  "analyticsConfigUrl": "/saudiarabiupdates/config/analytics-config.json",
+  "dataUrl": "./data/daily-news.json",
+  "flagsUrl": "./data/feature-flags.json",
+  "analyticsConfigUrl": "./config/analytics-config.json",
   "proxyEndpoint": "",
   "proxyTimeoutMs": 10000,
   "maxArticles": 200,
-  "staleAfterHours": 14,
+  "staleAfterHours": 3,
   "refresh": {
     "minIntervalSeconds": 60,
     "autoRefreshMinutes": 30
   },
-  "wasmUrl": "/saudiarabiupdates/wasm/fnv1a.wasm",
-  "_comment": "proxyEndpoint: set to your serverless function to enable live manual refresh, e.g. /api/news (Vercel), /.netlify/functions/news (Netlify) or a Cloudflare Worker URL. Leave empty to use the twice-daily static edition."
+  "wasmUrl": "./wasm/fnv1a.wasm",
+  "_comment": "proxyEndpoint: set to your Cloudflare Worker URL (or /api/news on Vercel, /.netlify/functions/news on Netlify) for instant live refresh. Leave empty to use the scheduled static edition."
 }
