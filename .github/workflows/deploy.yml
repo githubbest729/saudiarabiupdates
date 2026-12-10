@@ -38,8 +38,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
-        run: npm test
+      - name: Run unit tests
+        run: node --test tests/saudi-filter.test.mjs tests/sanitizer.test.mjs
 
       - name: Render icons, OG images and favicons from the SVG masters
         run: npm run generate:assets
