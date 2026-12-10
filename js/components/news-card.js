@@ -1,5 +1,6 @@
 import { t, getLang, categoryLabel } from '../utils/i18n.js';
 import { relativeTime, formatKSA } from '../utils/date-ksa.js';
+import { translateInBrowser, googleTranslateUrl } from '../utils/translator.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -7,7 +8,8 @@ const ICONS = {
   verified: 'M12 2l2.4 2.1 3.2-.2 1 3 2.8 1.6-.9 3.1 .9 3.1-2.8 1.6-1 3-3.2-.2L12 22l-2.4-2.1-3.2.2-1-3-2.8-1.6.9-3.1-.9-3.1 2.8-1.6 1-3 3.2.2zM8.5 12.2l2.4 2.4 4.6-4.9',
   bookmark: 'M6 3h12v18l-6-4-6 4z',
   share: 'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13',
-  external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'
+  external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+  translate: 'M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6'
 };
 
 const CATEGORY_PLACEHOLDERS = {
@@ -161,11 +163,12 @@ export function createNewsCard(article, { saved = false, onToggleSave, onShare }
   title.appendChild(titleNode);
   body.appendChild(title);
 
+  let summaryEl = null;
   if (summaryText) {
-    const summary = el('p', 'card__summary', summaryText);
-    if (articleLang) summary.lang = articleLang;
-    summary.dir = 'auto';
-    body.appendChild(summary);
+    summaryEl = el('p', 'card__summary', summaryText);
+    if (articleLang) summaryEl.lang = articleLang;
+    summaryEl.dir = 'auto';
+    body.appendChild(summaryEl);
   }
 
   const alsoNames = Array.isArray(item.alsoBy)
@@ -206,6 +209,92 @@ export function createNewsCard(article, { saved = false, onToggleSave, onShare }
     }
   });
   actions.appendChild(saveBtn);
+
+  if (headline || summaryText || articleUrl) {
+    const targetLang = articleLang === 'ar' ? 'en' : 'ar';
+    const translateBtn = el('button', 'icon-btn icon-btn--sm');
+    translateBtn.type = 'button';
+    translateBtn.title = t('translate');
+    translateBtn.setAttribute('aria-label', headline ? `${t('translate')}: ${headline}` : t('translate'));
+    translateBtn.appendChild(svgIcon('translate'));
+
+    let translated = false;
+    let cachedTranslation = null;
+    let translating = false;
+
+    translateBtn.addEventListener('click', async () => {
+      if (translating) return;
+
+      // Toggle back to original if already translated in-place
+      if (translated) {
+        titleNode.textContent = headline;
+        if (articleLang) titleNode.lang = articleLang;
+        if (summaryEl) {
+          summaryEl.textContent = summaryText;
+          if (articleLang) summaryEl.lang = articleLang;
+        }
+        translated = false;
+        translateBtn.setAttribute('aria-pressed', 'false');
+        translateBtn.title = t('translate');
+        return;
+      }
+
+      // Use cached in-place translation if available
+      if (cachedTranslation) {
+        titleNode.textContent = cachedTranslation.title;
+        titleNode.lang = targetLang;
+        if (summaryEl && cachedTranslation.summary) {
+          summaryEl.textContent = cachedTranslation.summary;
+          summaryEl.lang = targetLang;
+        }
+        translated = true;
+        translateBtn.setAttribute('aria-pressed', 'true');
+        translateBtn.title = t('showOriginal');
+        return;
+      }
+
+      // Try local on-device translation first (desktop Chrome/Edge)
+      translating = true;
+      translateBtn.disabled = true;
+      translateBtn.title = t('translating');
+
+      try {
+        const [trTitle, trSummary] = await Promise.all([
+          headline
+            ? translateInBrowser(headline, { sourceLang: articleLang || 'en', targetLang })
+            : Promise.resolve(''),
+          summaryText
+            ? translateInBrowser(summaryText, { sourceLang: articleLang || 'en', targetLang })
+            : Promise.resolve('')
+        ]);
+
+        if (trTitle) {
+          cachedTranslation = { title: trTitle, summary: trSummary || summaryText };
+          titleNode.textContent = cachedTranslation.title;
+          titleNode.lang = targetLang;
+          if (summaryEl && cachedTranslation.summary) {
+            summaryEl.textContent = cachedTranslation.summary;
+            summaryEl.lang = targetLang;
+          }
+          translated = true;
+          translateBtn.setAttribute('aria-pressed', 'true');
+          translateBtn.title = t('showOriginal');
+          return;
+        }
+
+        // Fallback for mobile, Safari, Firefox: open Google Translate web viewer
+        if (articleUrl) {
+          window.open(googleTranslateUrl(articleUrl, targetLang), '_blank', 'noopener,noreferrer');
+        }
+      } finally {
+        translating = false;
+        translateBtn.disabled = false;
+        if (!translated) translateBtn.title = t('translate');
+      }
+    });
+
+    actions.appendChild(translateBtn);
+  }
 
   if (articleUrl) {
     const shareBtn = el('button', 'icon-btn icon-btn--sm');
