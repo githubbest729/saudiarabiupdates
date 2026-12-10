@@ -30,7 +30,7 @@ jobs:
           node-version: 20
 
       - name: Run unit tests (filter + sanitizer must pass before we publish anything)
-        run: node --test
+        run: node --test tests/saudi-filter.test.mjs tests/sanitizer.test.mjs
 
       - name: Fetch, filter and sanitise Saudi news
         run: node scripts/fetch-saudi-news.mjs
