@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:44:10.565Z",
+  "updatedAt": "2026-12-14T00:13:57.118Z",
   "sources": {
     "arab-news-ksa": {
       "name": "Arab News",
@@ -7,9 +7,9 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "HTTP 403",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 7
     },
     "saudi-gazette": {
       "name": "Saudi Gazette",
@@ -17,7 +17,7 @@
       "lastCount": 50,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
@@ -27,19 +27,19 @@
       "lastCount": 300,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
     "al-arabiya-ksa": {
       "name": "Al Arabiya",
       "rssUrl": "https://english.alarabiya.net/feed/rss2/en.xml",
-      "lastCount": 100,
+      "lastCount": 83,
       "usedFallback": true,
       "lastError": "HTTP 403",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 7
     },
     "okaz": {
       "name": "Okaz",
@@ -47,29 +47,29 @@
       "lastCount": 50,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
     "al-watan": {
       "name": "Al-Watan",
       "rssUrl": "https://www.alwatan.com.sa/rssFeed/45",
-      "lastCount": 50,
-      "usedFallback": false,
-      "lastError": null,
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastCount": 100,
+      "usedFallback": true,
+      "lastError": "HTTP 503",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 0
+      "consecutivePrimaryFailures": 1
     },
     "al-eqtisadiah": {
       "name": "Al Eqtisadiah",
       "rssUrl": "https://www.aleqt.com/feed/rss_section/frontpage",
-      "lastCount": 75,
+      "lastCount": 100,
       "usedFallback": true,
       "lastError": "HTTP 404",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 7
     },
     "sauress": {
       "name": "Sauress",
@@ -78,8 +78,8 @@
       "usedFallback": false,
       "lastError": "HTTP 523 (fallback: HTTP 523; fallback returned 0 items)",
       "lastSuccessAt": null,
-      "consecutiveZeroRuns": 6,
-      "consecutivePrimaryFailures": 6
+      "consecutiveZeroRuns": 7,
+      "consecutivePrimaryFailures": 7
     },
     "spa-ar": {
       "name": "وكالة الأنباء السعودية (واس)",
@@ -87,19 +87,19 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "no items in feed",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 7
     },
     "sabq": {
       "name": "صحيفة سبق",
       "rssUrl": "https://sabq.org/rss",
-      "lastCount": 100,
-      "usedFallback": true,
-      "lastError": "no items in feed",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastCount": 50,
+      "usedFallback": false,
+      "lastError": null,
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 0
     },
     "alriyadh": {
       "name": "جريدة الرياض",
@@ -107,9 +107,9 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "fetch failed",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 7
     },
     "argaam": {
       "name": "أرقام",
@@ -117,9 +117,9 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "no items in feed",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 7
     },
     "alarabiya-ar": {
       "name": "العربية",
@@ -127,9 +127,9 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "HTTP 403",
-      "lastSuccessAt": "2026-12-13T08:44:10.565Z",
+      "lastSuccessAt": "2026-12-14T00:13:57.118Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 6
+      "consecutivePrimaryFailures": 7
     }
   }
 }
