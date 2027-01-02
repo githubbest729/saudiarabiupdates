@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:47:24.546Z",
+  "updatedAt": "2027-01-02T02:57:50.872Z",
   "sources": {
     "arab-news-ksa": {
       "name": "Arab News",
@@ -7,9 +7,9 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "HTTP 403",
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 77
+      "consecutivePrimaryFailures": 78
     },
     "saudi-gazette": {
       "name": "Saudi Gazette",
@@ -17,7 +17,7 @@
       "lastCount": 50,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
@@ -27,19 +27,19 @@
       "lastCount": 300,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
     "al-arabiya-ksa": {
       "name": "Al Arabiya",
       "rssUrl": "https://english.alarabiya.net/feed/rss2/en.xml",
-      "lastCount": 80,
+      "lastCount": 83,
       "usedFallback": true,
       "lastError": "HTTP 403",
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 77
+      "consecutivePrimaryFailures": 78
     },
     "okaz": {
       "name": "Okaz",
@@ -47,7 +47,7 @@
       "lastCount": 50,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
@@ -57,19 +57,19 @@
       "lastCount": 30,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
     "al-eqtisadiah": {
       "name": "Al Eqtisadiah",
       "rssUrl": "https://www.aleqt.com/feed/rss_section/frontpage",
-      "lastCount": 99,
+      "lastCount": 92,
       "usedFallback": true,
       "lastError": "HTTP 404",
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 77
+      "consecutivePrimaryFailures": 78
     },
     "sauress": {
       "name": "Sauress",
@@ -78,8 +78,8 @@
       "usedFallback": false,
       "lastError": "HTTP 523 (fallback: HTTP 523; fallback returned 0 items)",
       "lastSuccessAt": null,
-      "consecutiveZeroRuns": 77,
-      "consecutivePrimaryFailures": 77
+      "consecutiveZeroRuns": 78,
+      "consecutivePrimaryFailures": 78
     },
     "spa-ar": {
       "name": "وكالة الأنباء السعودية (واس)",
@@ -87,9 +87,9 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "no items in feed",
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 77
+      "consecutivePrimaryFailures": 78
     },
     "sabq": {
       "name": "صحيفة سبق",
@@ -97,7 +97,7 @@
       "lastCount": 50,
       "usedFallback": false,
       "lastError": null,
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
       "consecutivePrimaryFailures": 0
     },
@@ -107,19 +107,19 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "fetch failed",
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 77
+      "consecutivePrimaryFailures": 78
     },
     "argaam": {
       "name": "أرقام",
       "rssUrl": "https://www.argaam.com/ar/rss/ho-main-news?sector=1",
       "lastCount": 100,
       "usedFallback": true,
-      "lastError": "HTTP 404",
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastError": "no items in feed",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 77
+      "consecutivePrimaryFailures": 78
     },
     "alarabiya-ar": {
       "name": "العربية",
@@ -127,9 +127,9 @@
       "lastCount": 100,
       "usedFallback": true,
       "lastError": "HTTP 403",
-      "lastSuccessAt": "2027-01-01T22:47:24.546Z",
+      "lastSuccessAt": "2027-01-02T02:57:50.872Z",
       "consecutiveZeroRuns": 0,
-      "consecutivePrimaryFailures": 77
+      "consecutivePrimaryFailures": 78
     }
   }
 }
